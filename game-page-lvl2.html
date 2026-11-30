@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060b">
+<meta name="color-scheme" content="dark">
+<title>Level 2 — Coming Soon</title>
+<style>
+/* ───────── Tokens ───────── */
+:root{
+  --night:#05060b;
+  --indigo:63,66,168;
+  --steel:52,118,148;
+  --orchid:164,118,196;
+  --dawn:244,184,150;
+  --ink:244,242,248;
+
+  --horizon:53%;                          /* vertical position of the line */
+  --w:min(74vw, 940px, 128vh);            /* width of the headline */
+  --gap:clamp(20px, calc(var(--w) * .052), 50px);
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-soft:cubic-bezier(.45,0,.15,1);
+
+  /* pointer position, -1 … 1 (set by the script) */
+  --px:0;
+  --py:0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--night);overflow:hidden}
+
+main{
+  position:fixed;inset:0;
+  overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#04050a 0%,#080a17 34%,#0e0d20 var(--horizon),#070811 calc(var(--horizon) + 12%),#030407 100%);
+}
+.layer{position:absolute;pointer-events:none}
+
+/* ───────── 1. Drifting colour fields ───────── */
+.sky{inset:0;animation:fade 3.6s .2s var(--ease-soft) both}
+.parallax{
+  position:absolute;inset:0;
+  transform:translate3d(calc(var(--px) * var(--depth,14px)),calc(var(--py) * var(--depth,14px) * .5),0);
+}
+.field{position:absolute;border-radius:50%;will-change:transform}
+.field.a{
+  width:100vmax;height:80vmax;left:-38vmax;top:-34vmax;
+  background:radial-gradient(closest-side,rgba(var(--indigo),.42),rgba(var(--indigo),.14) 52%,transparent);
+  animation:drift-a 24s ease-in-out infinite alternate;
+}
+.field.b{
+  width:92vmax;height:72vmax;right:-40vmax;top:-14vmax;
+  background:radial-gradient(closest-side,rgba(var(--steel),.30),rgba(var(--steel),.09) 55%,transparent);
+  animation:drift-b 29s ease-in-out infinite alternate;
+}
+.field.c{
+  width:86vmax;height:50vmax;left:6vmax;bottom:-30vmax;
+  background:radial-gradient(closest-side,rgba(var(--orchid),.20),transparent);
+  animation:drift-c 21s ease-in-out infinite alternate;
+}
+
+/* ───────── 2. Overhead light ───────── */
+.beams{
+  inset:0 0 calc(100% - var(--horizon)) 0;overflow:hidden;
+  animation:fade 3s 1.5s var(--ease-soft) both;
+}
+.beam{
+  position:absolute;top:-30%;left:50%;
+  width:44vmax;height:150%;margin-left:-22vmax;
+  background:radial-gradient(closest-side,rgba(188,184,255,.095),rgba(188,184,255,.032) 55%,transparent);
+  transform-origin:50% 0;mix-blend-mode:screen;
+}
+.beam.one{animation:sway 17s ease-in-out infinite alternate}
+.beam.two{width:22vmax;margin-left:-11vmax;animation:sway 23s -9s ease-in-out infinite alternate-reverse}
+
+/* ───────── 3. Fluted glass at both edges ───────── */
+.flutes{
+  --pitch:clamp(26px,3.4vw,56px);
+  top:0;bottom:0;width:34%;overflow:hidden;
+  animation:fade 2.8s 1.9s var(--ease-soft) both;
+}
+.flutes::before,.flutes::after{content:"";position:absolute;inset:0}
+.flutes::before{
+  background:linear-gradient(90deg,rgba(214,214,255,.075),rgba(255,255,255,.014) 18%,transparent 46%,rgba(0,0,0,.22) 94%,rgba(0,0,0,.30)) 0 0 / var(--pitch) 100% repeat-x;
+}
+.flutes.right::before{background-position:100% 0}
+/* light travelling through the glass */
+.flutes::after{
+  inset:0 -100%;
+  background:linear-gradient(104deg,transparent 40%,rgba(180,176,255,.085) 50%,transparent 60%);
+  animation:glass-light 14s 3s ease-in-out infinite;
+}
+.flutes.left {left:0;  -webkit-mask-image:linear-gradient(90deg,#000 5%,transparent);mask-image:linear-gradient(90deg,#000 5%,transparent)}
+.flutes.right{right:0; -webkit-mask-image:linear-gradient(270deg,#000 5%,transparent);mask-image:linear-gradient(270deg,#000 5%,transparent)}
+.flutes.right::after{animation-delay:10s}
+
+/* ───────── 4. Horizon glow ───────── */
+.glow{
+  left:50%;top:var(--horizon);
+  transform:translate(-50%,-50%);
+  animation:glow-in 3.4s .55s var(--ease-out) both;
+}
+.glow i{
+  position:absolute;left:50%;top:50%;border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:breathe 8s ease-in-out infinite;
+}
+.glow .wide{
+  width:max(130vw,700px);height:46vh;
+  background:radial-gradient(closest-side,rgba(var(--orchid),.23),rgba(var(--indigo),.13) 45%,transparent);
+}
+.glow .warm{
+  width:calc(var(--w) * 1.15);height:calc(var(--w) * .22);
+  background:radial-gradient(closest-side,rgba(var(--dawn),.30),rgba(var(--orchid),.12) 48%,transparent);
+  animation-delay:-2.5s;
+}
+.glow .core{
+  width:calc(var(--w) * .62);height:26px;
+  background:radial-gradient(closest-side,rgba(255,226,210,.55),rgba(var(--dawn),.12) 55%,transparent);
+  animation-delay:-5s;
+}
+
+/* ───────── 5. Floor: stacked levels receding below the line ───────── */
+.floor{
+  left:0;right:0;top:calc(var(--horizon) + var(--gap) + var(--w) * .11);bottom:0;overflow:hidden;
+  -webkit-mask-image:radial-gradient(68% 100% at 50% 0,#000 10%,transparent 100%);
+          mask-image:radial-gradient(68% 100% at 50% 0,#000 10%,transparent 100%);
+  animation:fade 3s 2.3s var(--ease-soft) both;
+}
+.floor::before{               /* the light's reflection on the surface */
+  content:"";position:absolute;left:50%;top:-6vh;
+  width:calc(var(--w) * .5);height:48vh;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(var(--dawn),.075),rgba(var(--orchid),.035) 50%,transparent);
+  animation:shimmer 7s ease-in-out infinite;
+}
+.floor b{
+  position:absolute;left:0;right:0;height:1px;top:0;
+  background:linear-gradient(90deg,transparent 8%,rgba(196,184,240,.42) 50%,transparent 92%);
+  opacity:0;
+  animation:descend 15s linear infinite;
+  animation-delay:calc(var(--i) * -2.5s);
+}
+
+/* ───────── 6. The line ───────── */
+.horizon{
+  left:0;right:0;top:var(--horizon);height:0;
+  animation:find-level 3.4s .35s both;
+}
+.line,.line-bright,.glint,.spark{position:absolute;left:50%;top:0;transform:translate(-50%,-50%)}
+.line{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent 2%,rgba(var(--orchid),.28) 22%,rgba(var(--ink),.55) 50%,rgba(var(--orchid),.28) 78%,transparent 98%);
+  animation:draw 2.3s .55s var(--ease-soft) both;
+}
+.line-bright{
+  width:var(--w);height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(var(--dawn),.85) 28%,#fff 50%,rgba(var(--dawn),.85) 72%,transparent);
+  box-shadow:0 0 14px rgba(var(--dawn),.35);
+  animation:draw 1.9s .5s var(--ease-soft) both;
+}
+.spark{
+  width:7px;height:7px;border-radius:50%;background:#fff;
+  box-shadow:0 0 14px 4px rgba(255,232,220,.8),0 0 60px 18px rgba(var(--dawn),.35);
+  animation:spark 1.7s .1s var(--ease-soft) both;
+}
+.glint-track{
+  position:absolute;left:50%;top:-1px;width:var(--w);height:2px;
+  transform:translateX(-50%);overflow:hidden;
+}
+.glint{
+  left:0;top:50%;width:22%;height:2px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  transform:translate(-110%,-50%);
+  animation:glint 7.5s 4.2s var(--ease-soft) infinite;
+}
+
+/* ───────── 7. Typography ───────── */
+h1{position:absolute;inset:0;pointer-events:none;font-size:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:16px}
+.word{
+  position:absolute;left:50%;display:block;
+  transform:translate3d(calc(-50% + var(--px) * -5px),calc(var(--py) * -2px),0);
+}
+.word svg{display:block;width:100%;height:auto;overflow:hidden}
+
+.level{width:var(--w);bottom:calc(100% - var(--horizon) + var(--gap))}
+.soon {width:calc(var(--w) * .618);top:calc(var(--horizon) + var(--gap))}
+
+.float{animation:float 9s 4s ease-in-out infinite}
+.soon .float{animation-name:float-mirror}
+
+.level .float{filter:drop-shadow(0 12px 34px rgba(8,6,24,.65))}
+
+.glyph{
+  transform:translateY(112%);opacity:0;
+  animation:rise 1.9s var(--ease-out) forwards;
+  animation-delay:calc(1.55s + var(--n) * .095s);
+}
+.soon .glyph{
+  transform:translateY(-130%);
+  animation-name:fall;
+  animation-delay:calc(2.45s + var(--n) * .055s);
+}
+.sheen{
+  opacity:0;
+  animation:sheen 9s 4.6s var(--ease-soft) infinite;
+}
+
+/* ───────── 8. Finish: vignette, grain, opening veil ───────── */
+.vignette{
+  inset:0;
+  background:
+    radial-gradient(120% 95% at 50% 48%,transparent 42%,rgba(2,2,6,.72) 100%),
+    linear-gradient(180deg,rgba(2,2,6,.55),transparent 18%,transparent 80%,rgba(2,2,6,.6));
+}
+.grain{
+  inset:0;opacity:.17;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.veil{inset:0;background:#020204;animation:unveil 2.6s .25s var(--ease-soft) both}
+
+/* ───────── Keyframes ───────── */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes unveil{to{opacity:0;visibility:hidden}}
+
+@keyframes drift-a{to{transform:translate3d(22vmax,10vmax,0) scale(1.12)}}
+@keyframes drift-b{to{transform:translate3d(-20vmax,14vmax,0) scale(.9)}}
+@keyframes drift-c{to{transform:translate3d(18vmax,-8vmax,0) scale(1.18)}}
+@keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes glass-light{0%{transform:translateX(-36%);opacity:0}15%{opacity:1}70%{opacity:1}85%,100%{transform:translateX(36%);opacity:0}}
+
+@keyframes glow-in{from{opacity:0;transform:translate(-50%,-50%) scale(.25,.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe{0%,100%{opacity:.76;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+
+/* like a spirit level settling on true */
+@keyframes find-level{
+  0%,16%{transform:rotate(-2.2deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  44%   {transform:rotate(.9deg);  animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  66%   {transform:rotate(-.34deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  83%   {transform:rotate(.11deg); animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  100%  {transform:rotate(0)}
+}
+@keyframes draw{from{transform:translate(-50%,-50%) scaleX(0);opacity:0}15%{opacity:1}to{transform:translate(-50%,-50%) scaleX(1);opacity:1}}
+@keyframes spark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.2,.2)}
+}
+@keyframes glint{0%{transform:translate(-110%,-50%)}48%,100%{transform:translate(560%,-50%)}}
+
+@keyframes descend{
+  0%  {transform:translateY(0);opacity:0}
+  12% {transform:translateY(2.5vh);opacity:.45}
+  55% {transform:translateY(15vh);opacity:.3}
+  100%{transform:translateY(47vh);opacity:0}
+}
+
+@keyframes shimmer{0%,100%{opacity:.6;transform:translateX(-50%) scaleX(.86)}50%{opacity:1;transform:translateX(-50%) scaleX(1.08)}}
+@keyframes rise{30%{opacity:.8}to{transform:translateY(0);opacity:1}}
+@keyframes fall{30%{opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes float-mirror{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes sheen{0%{opacity:.9;transform:translateX(0)}55%{opacity:.9;transform:translateX(135%)}55.1%,100%{opacity:0;transform:translateX(135%)}}
+
+/* ───────── Small and unusual screens ───────── */
+@media (max-width:600px){
+  :root{--w:86vw;--horizon:51%}
+  .soon{width:calc(var(--w) * .74)}
+  .level svg g[fill]{stroke:url(#lit);stroke-width:14}   /* keeps hairlines crisp */
+  .flutes{width:30%;--pitch:24px}
+  .field.a{opacity:.9}
+}
+@media (max-height:460px){
+  :root{--w:min(70vw,125vh)}
+}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="layer sky" aria-hidden="true">
+    <div class="parallax" style="--depth:22px">
+      <div class="field a"></div><div class="field b"></div><div class="field c"></div>
+    </div>
+  </div>
+
+  <div class="layer beams" aria-hidden="true"><div class="beam one"></div><div class="beam two"></div></div>
+
+  <div class="layer flutes left" aria-hidden="true"></div>
+  <div class="layer flutes right" aria-hidden="true"></div>
+
+  <div class="layer glow" aria-hidden="true"><i class="wide"></i><i class="warm"></i><i class="core"></i></div>
+
+  <div class="layer floor" aria-hidden="true">
+    <b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b>
+  </div>
+
+  <div class="layer vignette" aria-hidden="true"></div>
+
+  <div class="layer horizon" aria-hidden="true">
+    <div class="line"></div>
+    <div class="line-bright"></div>
+    <div class="glint-track"><div class="glint"></div></div>
+    <div class="spark"></div>
+  </div>
+
+  <h1>
+    <span class="sr">Level 2 — Coming Soon</span>
+    <span class="word level" aria-hidden="true"><span class="float" style="display:block">
+      <svg viewBox="0 0 7942 1610" focusable="false">
+        <defs><path id="l0" d="M0 1550H844V1466H92V60H0Z"/><path id="l1" d="M1221 1550H2146V1466H1312V830H2075V746H1312V144H2146V60H1221Z"/><path id="l2" d="M3024 1550H3134L3687 60H3592L3200 1129C3166 1223 3127 1333 3081 1468C3034 1333 2995 1223 2960 1129L2565 60H2469Z"/><path id="l3" d="M4098 1550H5023V1466H4189V830H4952V746H4189V144H5023V60H4098Z"/><path id="l4" d="M5487 1550H6331V1466H5579V60H5487Z"/><path id="l5" d="M7007 1550H7942V1466H7132V1465L7596 1013C7827 787 7922 649 7922 470C7922 220 7734 39 7467 39C7195 39 7009 228 7009 489H7095C7095 273 7243 123 7468 123C7687 123 7835 267 7835 473C7835 630 7750 746 7532 958L7007 1469Z"/>
+          <linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1610">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#ece9f7"/>
+            <stop offset=".76" stop-color="#c9bfe2"/><stop offset="1" stop-color="#f6cdbb"/>
+          </linearGradient>
+          <linearGradient id="pass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="letters"><use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><use href="#l5"/></clipPath>
+        </defs>
+        <g fill="url(#lit)"><g class="glyph" style="--n:0"><use href="#l0"/></g><g class="glyph" style="--n:1"><use href="#l1"/></g><g class="glyph" style="--n:2"><use href="#l2"/></g><g class="glyph" style="--n:3"><use href="#l3"/></g><g class="glyph" style="--n:4"><use href="#l4"/></g><g class="glyph" style="--n:5"><use href="#l5"/></g></g>
+        <g clip-path="url(#letters)"><g class="sheen"><rect x="2700" width="2383" height="1610" fill="url(#pass)"/></g></g>
+      </svg>
+    </span></span>
+    <span class="word soon" aria-hidden="true"><span class="float" style="display:block">
+      <svg viewBox="0 0 25173 2010" focusable="false">
+        <g fill="#d9d3ea"><g class="glyph" style="--n:0"><path d="M646 1770C966 1770 1190 1554 1237 1282H1095C1053 1485 879 1637 646 1637C366 1637 138 1416 138 1006C138 597 366 373 646 373C879 373 1053 524 1095 728H1237C1189 453 964 240 646 240C269 240 0 538 0 1006C0 1473 269 1770 646 1770Z"/></g><g class="glyph" style="--n:1"><path d="M3198 1770C3575 1770 3843 1472 3843 1006C3843 539 3575 240 3198 240C2821 240 2551 539 2551 1006C2551 1472 2820 1770 3198 1770ZM3198 1637C2905 1637 2689 1401 2689 1006C2689 608 2907 373 3198 373C3488 373 3705 608 3705 1006C3705 1402 3488 1637 3198 1637Z"/></g><g class="glyph" style="--n:2"><path d="M5231 1750H5367V804C5367 696 5364 544 5362 417C5415 568 5467 716 5503 804L5893 1750H6018L6405 804C6441 714 6496 563 6545 416C6543 551 6541 699 6541 804V1750H6681V260H6479L6066 1282C6035 1359 5992 1488 5957 1594C5923 1485 5879 1357 5849 1282L5433 260H5231Z"/></g><g class="glyph" style="--n:3"><path d="M8277 260H8135V1750H8277Z"/></g><g class="glyph" style="--n:4"><path d="M9732 1750H9875V807C9875 727 9869 594 9863 434C9965 606 10025 705 10094 808L10728 1750H10893V260H10751V1246C10751 1332 10753 1451 10761 1581C10693 1456 10624 1347 10575 1272L9896 260H9732Z"/></g><g class="glyph" style="--n:5"><path d="M12933 1770C13285 1770 13532 1527 13532 1150V1027H12963V1153H13393C13388 1450 13206 1637 12933 1637C12633 1637 12419 1401 12419 1006C12419 607 12635 373 12924 373C13166 373 13323 532 13375 727H13521C13473 463 13249 240 12923 240C12545 240 12281 538 12281 1006C12281 1472 12542 1770 12933 1770Z"/></g><g class="glyph" style="--n:6"><path d="M16878 1775C17202 1775 17397 1594 17397 1353C17397 1107 17183 1008 16991 953L16835 908C16691 866 16541 795 16541 641C16541 482 16683 367 16887 367C17082 367 17221 470 17238 635H17377C17366 408 17172 239 16891 239C16614 239 16402 405 16402 647C16402 836 16534 958 16772 1028L16948 1079C17135 1134 17258 1202 17258 1351C17258 1528 17099 1646 16878 1646C16680 1646 16523 1551 16508 1373H16363C16379 1613 16573 1775 16878 1775Z"/></g><g class="glyph" style="--n:7"><path d="M19365 1770C19742 1770 20010 1472 20010 1006C20010 539 19742 240 19365 240C18988 240 18718 539 18718 1006C18718 1472 18987 1770 19365 1770ZM19365 1637C19072 1637 18856 1401 18856 1006C18856 608 19074 373 19365 373C19655 373 19872 608 19872 1006C19872 1402 19655 1637 19365 1637Z"/></g><g class="glyph" style="--n:8"><path d="M21979 1770C22356 1770 22624 1472 22624 1006C22624 539 22356 240 21979 240C21602 240 21332 539 21332 1006C21332 1472 21601 1770 21979 1770ZM21979 1637C21686 1637 21470 1401 21470 1006C21470 608 21688 373 21979 373C22269 373 22486 608 22486 1006C22486 1402 22269 1637 21979 1637Z"/></g><g class="glyph" style="--n:9"><path d="M24012 1750H24155V807C24155 727 24149 594 24143 434C24245 606 24305 705 24374 808L25008 1750H25173V260H25031V1246C25031 1332 25033 1451 25041 1581C24973 1456 24904 1347 24855 1272L24176 260H24012Z"/></g></g>
+      </svg>
+    </span></span>
+  </h1>
+
+  <div class="layer grain" aria-hidden="true"></div>
+  <div class="layer veil" aria-hidden="true"></div>
+</main>
+
+<script>
+/* The only job left for JavaScript: ease the light toward the pointer. */
+(() => {
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  const root = document.documentElement.style;
+  let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
+
+  const tick = () => {
+    x += (tx - x) * 0.04;
+    y += (ty - y) * 0.04;
+    root.setProperty('--px', x.toFixed(4));
+    root.setProperty('--py', y.toFixed(4));
+    frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
+  };
+  const aim = (nx, ny) => {
+    tx = nx; ty = ny;
+    if (!frame) frame = requestAnimationFrame(tick);
+  };
+
+  addEventListener('pointermove', e => {
+    if (fine.matches) aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => aim(0, 0));
+})();
+</script>
+</body>
+</html>

@@ -2,23 +2,144 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>t2a23-canvas by Philipp</title>
+    <title>T2A23-canvas by Philipp</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8eef7, #d5e3f3);
+            color: #263449;
+            text-align: center;
+        }
+
+        h2 {
+            color: #263e60;
+            font-size: 30px;
+        }
+
+        p {
+            color: #64758b;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(40,60,90,0.12);
+        }
+
+        h3 {
+            color: #34577e;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #dce4ee;
+            border-radius: 12px;
+            background: #fafcff;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 13px 22px;
+            margin: 10px;
+            border: none;
+            border-radius: 9px;
+            background: #3679c7;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #245c9e;
+            transform: translateY(-2px);
+        }
+
+        .advanced {
+            background: #7656c9;
+        }
+
+        .advanced:hover {
+            background: #5738a5;
+        }
+
+        .footer {
+            color: #9aa6b5;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
 </head>
 
 <body>
 
-<h2 align="center">t2a23-canvas by Philipp</h2>
+<h2>🎨 T2A23 canvas by Philipp</h2>
 
-<p>Click the button to draw basic shapes, then ask AI to help you add more!</p>
 
-<br>
 
-<input type="button" value="Draw Basic Shapes" onclick="{
+<!-- BASIC SHAPES -->
 
-    // Clear the canvas
-    myContext.clearRect(0, 0, myCanvas.width, myCanvas.height);
+<div class="container">
 
-    // Draw a Line
+    <h3>Basic Shapes</h3>
+
+    <p>Lines, rectangles, circles and text.</p>
+
+    <button onclick="drawBasic()">Draw Basic Shapes</button>
+
+    <br>
+
+    <canvas id="myCoolTag" width="500" height="300"></canvas>
+
+</div>
+
+
+<!-- ADVANCED SHAPES -->
+
+<div class="container">
+
+    <h3>⭐ Advanced Shapes</h3>
+
+    <p>Stars, gradients, triangles, houses and smiley faces.</p>
+
+    <button class="advanced" onclick="drawAdvanced()">
+        Draw Advanced Shapes
+    </button>
+
+    <br>
+
+    <canvas id="advancedCanvas" width="500" height="350"></canvas>
+
+</div>
+
+
+<script>
+
+// CANVAS SETUP
+
+let myCanvas = document.getElementById('myCoolTag');
+let myContext = myCanvas.getContext('2d');
+
+let advancedCanvas = document.getElementById('advancedCanvas');
+let advancedContext = advancedCanvas.getContext('2d');
+
+
+// BASIC SHAPES
+
+function drawBasic() {
+
+    myContext.clearRect(0, 0, 500, 300);
+
+    // Line
     myContext.beginPath();
     myContext.lineWidth = 3;
     myContext.strokeStyle = 'black';
@@ -26,36 +147,134 @@
     myContext.lineTo(150, 20);
     myContext.stroke();
 
-    // Draw a Rectangle
+    // Rectangle
     myContext.fillStyle = 'blue';
     myContext.fillRect(30, 50, 100, 60);
 
-    // Draw a Circle
+    // Circle
     myContext.beginPath();
     myContext.lineWidth = 5;
     myContext.strokeStyle = 'green';
     myContext.arc(220, 80, 40, 0, 2 * Math.PI);
     myContext.stroke();
 
-    // Write Text
+    // Text
     myContext.fillStyle = 'red';
     myContext.font = '24px Arial';
     myContext.fillText('Hello World!', 30, 180);
 
-}">
+}
 
-<br><br>
 
-<!-- Canvas -->
-<canvas id="myCoolTag" width="500" height="300"
-style="border: 1px solid #000000;">
-</canvas>
+// ADVANCED SHAPES
 
-<script>
+function drawAdvanced() {
 
-// Set up global variables
-let myCanvas = document.getElementById('myCoolTag');
-let myContext = myCanvas.getContext('2d');
+    advancedContext.clearRect(0, 0, 500, 350);
+
+    // Gradient Rectangle
+    let gradient = advancedContext.createLinearGradient(20, 20, 180, 100);
+
+    gradient.addColorStop(0, '#3679c7');
+    gradient.addColorStop(1, '#a36be8');
+
+    advancedContext.fillStyle = gradient;
+    advancedContext.fillRect(20, 20, 160, 80);
+
+
+    // Star
+    drawStar(270, 60, 35, 5, '#f5b942');
+
+
+    // Triangle
+    advancedContext.beginPath();
+    advancedContext.moveTo(60, 160);
+    advancedContext.lineTo(120, 260);
+    advancedContext.lineTo(0, 260);
+    advancedContext.closePath();
+
+    advancedContext.fillStyle = '#36a879';
+    advancedContext.fill();
+
+
+    // House
+    advancedContext.fillStyle = '#e9a15b';
+    advancedContext.fillRect(200, 195, 120, 100);
+
+    advancedContext.beginPath();
+    advancedContext.moveTo(185, 195);
+    advancedContext.lineTo(260, 130);
+    advancedContext.lineTo(335, 195);
+    advancedContext.closePath();
+
+    advancedContext.fillStyle = '#c85c5c';
+    advancedContext.fill();
+
+    // Door
+    advancedContext.fillStyle = '#754c32';
+    advancedContext.fillRect(245, 240, 35, 55);
+
+
+    // Smiley Face
+    advancedContext.beginPath();
+    advancedContext.arc(410, 210, 45, 0, Math.PI * 2);
+    advancedContext.fillStyle = '#ffdf55';
+    advancedContext.fill();
+
+    // Eyes
+    advancedContext.fillStyle = '#263449';
+
+    advancedContext.beginPath();
+    advancedContext.arc(395, 195, 5, 0, Math.PI * 2);
+    advancedContext.arc(425, 195, 5, 0, Math.PI * 2);
+    advancedContext.fill();
+
+    // Smile
+    advancedContext.beginPath();
+    advancedContext.arc(410, 205, 23, 0.2, Math.PI - 0.2);
+    advancedContext.lineWidth = 4;
+    advancedContext.strokeStyle = '#263449';
+    advancedContext.stroke();
+
+
+    // Text
+    advancedContext.fillStyle = '#263449';
+    advancedContext.font = 'bold 20px Arial';
+    advancedContext.fillText('Advanced Canvas!', 150, 330);
+
+}
+
+
+// STAR FUNCTION
+
+function drawStar(cx, cy, outerRadius, points, color) {
+
+    let innerRadius = outerRadius / 2;
+
+    advancedContext.beginPath();
+
+    for (let i = 0; i < points * 2; i++) {
+
+        let radius = i % 2 === 0 ? outerRadius : innerRadius;
+
+        let angle = (Math.PI / points) * i - Math.PI / 2;
+
+        let x = cx + Math.cos(angle) * radius;
+        let y = cy + Math.sin(angle) * radius;
+
+        if (i === 0) {
+            advancedContext.moveTo(x, y);
+        } else {
+            advancedContext.lineTo(x, y);
+        }
+
+    }
+
+    advancedContext.closePath();
+    advancedContext.fillStyle = color;
+    advancedContext.fill();
+
+}
 
 </script>
 

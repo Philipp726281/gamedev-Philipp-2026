@@ -1,13 +1,86 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>T2A30 Piskel - Philipp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      box-sizing: border-box;
+      text-align: center;
+      font-family: "Press Start 2P", monospace;
+      color: #fff;
+      /* pixel starry sky */
+      background: #1a1c2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M12 20h4v4h-4zM100 8h4v4h-4zM64 96h4v4h-4zM140 132h4v4h-4z'/%3E%3Cpath fill='%2373eff7' d='M44 56h4v4h-4zM124 68h4v4h-4zM20 124h4v4h-4z'/%3E%3Cpath fill='%23ffcd75' d='M84 36h4v12h-4zM80 40h12v4H80z'/%3E%3C/svg%3E");
+    }
+    h1 {
+      color: #ffcd75;
+      text-shadow: 4px 4px 0 #b13e53;
+      margin-bottom: 40px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+    .frame {
+      width: 280px;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px;
+      box-sizing: border-box;
+      background: #ef7d57;
+      /* stepped pixel border */
+      box-shadow:
+        0 -8px 0 #ef7d57, 0 8px 0 #ef7d57, -8px 0 0 #ef7d57, 8px 0 0 #ef7d57,
+        16px 16px 0 rgba(0, 0, 0, .5);
+    }
+    .picture {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid #5d275d;
+      /* checkerboard like in Piskel */
+      background: repeating-conic-gradient(#333c57 0 25%, #29366f 0 50%) 0 0 / 32px 32px;
+    }
+    .picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .empty { color: #94b0c2; font-size: 32px; }
+    figcaption {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #1a1c2c;
+    }
+  </style>
 </head>
 <body>
   <h1>My GIFs</h1>
 
-  <img src="Rocket.gif" alt="Rakete" width="360">
-  <img src="sword-bigger.gif" alt="Schwert" width="384">
+  <div class="gallery">
+    <figure class="frame">
+      <div class="picture"><img src="Rocket.gif" alt="Rocket"></div>
+      <figcaption>Rocket</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="picture"><img src="sword-bigger.gif" alt="Sword"></div>
+      <figcaption>Sword</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <div class="picture"><span class="empty">?</span></div>
+      <figcaption>Empty</figcaption>
+    </figure>
+  </div>
 </body>
 </html>

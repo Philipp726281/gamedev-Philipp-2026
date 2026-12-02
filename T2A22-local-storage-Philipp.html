@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Storage To-Do</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e8eef7, #dce7f3);
+    color: #263449;
+}
+
+.container {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(40,60,90,0.12);
+}
+
+h2 {
+    text-align: center;
+    font-size: 28px;
+    color: #263e60;
+}
+
+.subtitle {
+    text-align: center;
+    color: #75849a;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 10px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 16px;
+    border: 2px solid #dce4ee;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #5287c7;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+button {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+}
+
+.store {
+    background: #3679c7;
+    color: white;
+}
+
+.retrieve {
+    background: #e9eff7;
+    color: #34577e;
+}
+
+.clear {
+    background: #f4e8e8;
+    color: #a64e4e;
+}
+
+.upload-box {
+    border: 2px dashed #b8cbe2;
+    background: #f6f9fd;
+    border-radius: 13px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.upload-box input {
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+.file-list {
+    margin-top: 20px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    background: #f1f5fa;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-info small {
+    color: #75849a;
+}
+
+.preview {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.file-actions button {
+    min-width: auto;
+    flex: none;
+    padding: 9px;
+}
+
+.download {
+    background: #3679c7;
+    color: white;
+}
+
+.delete {
+    background: #f4e8e8;
+    color: #a64e4e;
+}
+
+.status {
+    margin-top: 22px;
+    padding: 13px;
+    background: #f1f5fa;
+    border-radius: 9px;
+    color: #64758b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #9aa6b5;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body onload="loadText(); loadFiles();">
+
+<div class="container">
+
+<h2>My Local Storage</h2>
+
+<p class="subtitle">
+Save notes, pictures and files directly in your browser.
+</p>
+
+<label>Your To-Do List / Notes</label>
+
+<textarea id="myText1"
+placeholder="Write your tasks or notes here..."></textarea>
+
+<div class="buttons">
+
+<button class="store" onclick="storeText()">
+Save Text
+</button>
+
+<button class="retrieve" onclick="retrieveText()">
+Load Text
+</button>
+
+<button class="clear" onclick="clearText()">
+Clear Text
+</button>
+
+</div>
+
+<hr style="border:0;border-top:1px solid #e5eaf1;margin:30px 0;">
+
+<h2>My Files & Pictures</h2>
+
+<div class="upload-box">
+
+<h3>Upload Files</h3>
+
+<p>Choose pictures or small files to save.</p>
+
+<input type="file" id="fileInput" multiple>
+
+<br><br>
+
+<button class="store" onclick="saveFiles()">
+Upload & Save Files
+</button>
+
+</div>
+
+<div class="file-list">
+
+<h3>Saved Files</h3>
+
+<div id="fileList">
+No files saved yet.
+</div>
+
+</div>
+
+<div class="status" id="status">
+Ready to use!
+</div>
+
+<div class="footer">
+T2A22 - Local Storage Project
+</div>
+
+</div>
+
+<script>
+
+function loadText() {
+
+    let myStorage = localStorage.getItem('myStoredText');
+
+    if (myStorage !== null) {
+        document.getElementById('myText1').value = myStorage;
+    }
+
+}
+
+function storeText() {
+
+    let myText = document.getElementById('myText1').value;
+
+    localStorage.setItem('myStoredText', myText);
+
+    setStatus('Your text has been saved!');
+
+}
+
+function retrieveText() {
+
+    let myStorage = localStorage.getItem('myStoredText');
+
+    if (myStorage !== null) {
+
+        document.getElementById('myText1').value = myStorage;
+
+        setStatus('Your saved text has been loaded!');
+
+    } else {
+
+        setStatus('No saved text found!');
+
+    }
+
+}
+
+function clearText() {
+
+    document.getElementById('myText1').value = '';
+
+    localStorage.removeItem('myStoredText');
+
+    setStatus('Your text has been cleared!');
+
+}
+
+
+// FILE STORAGE
+
+async function saveFiles() {
+
+    let input = document.getElementById('fileInput');
+    let files = input.files;
+
+    if (files.length === 0) {
+        setStatus('Please choose a file first!');
+        return;
+    }
+
+    let savedFiles = JSON.parse(
+        localStorage.getItem('mySavedFiles') || '[]'
+    );
+
+    for (let file of files) {
+
+        if (file.size > 2 * 1024 * 1024) {
+            setStatus(file.name + ' is too large! Maximum 2 MB per file.');
+            continue;
+        }
+
+        let base64 = await fileToBase64(file);
+
+        savedFiles.push({
+            id: Date.now() + Math.random(),
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            data: base64
+        });
+
+    }
+
+    try {
+
+        localStorage.setItem(
+            'mySavedFiles',
+            JSON.stringify(savedFiles)
+        );
+
+        input.value = '';
+
+        loadFiles();
+
+        setStatus('Files saved successfully!');
+
+    } catch (error) {
+
+        setStatus('Storage full! Try deleting some files.');
+
+    }
+
+}
+
+function fileToBase64(file) {
+
+    return new Promise((resolve, reject) => {
+
+        let reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+// DISPLAY FILES
+
+function loadFiles() {
+
+    let savedFiles = JSON.parse(
+        localStorage.getItem('mySavedFiles') || '[]'
+    );
+
+    let list = document.getElementById('fileList');
+
+    list.innerHTML = '';
+
+    if (savedFiles.length === 0) {
+
+        list.innerHTML = 'No files saved yet.';
+
+        return;
+
+    }
+
+    savedFiles.forEach(file => {
+
+        let item = document.createElement('div');
+
+        item.className = 'file-item';
+
+        if (file.type.startsWith('image/')) {
+
+            let img = document.createElement('img');
+
+            img.src = file.data;
+
+            img.className = 'preview';
+
+            item.appendChild(img);
+
+        } else {
+
+            let icon = document.createElement('div');
+
+            icon.textContent = '📄';
+
+            icon.style.fontSize = '35px';
+
+            item.appendChild(icon);
+
+        }
+
+        let info = document.createElement('div');
+
+        info.className = 'file-info';
+
+        let name = document.createElement('strong');
+
+        name.textContent = file.name;
+
+        let size = document.createElement('small');
+
+        size.textContent = formatSize(file.size);
+
+        info.appendChild(name);
+        info.appendChild(document.createElement('br'));
+        info.appendChild(size);
+
+        item.appendChild(info);
+
+        let actions = document.createElement('div');
+
+        actions.className = 'file-actions';
+
+        let download = document.createElement('button');
+
+        download.className = 'download';
+
+        download.textContent = '↓';
+
+        download.title = 'Download';
+
+        download.onclick = () => downloadFile(file.id);
+
+        let remove = document.createElement('button');
+
+        remove.className = 'delete';
+
+        remove.textContent = '✕';
+
+        remove.title = 'Delete';
+
+        remove.onclick = () => deleteFile(file.id);
+
+        actions.appendChild(download);
+        actions.appendChild(remove);
+
+        item.appendChild(actions);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+// DOWNLOAD FILE
+
+function downloadFile(id) {
+
+    let files = JSON.parse(
+        localStorage.getItem('mySavedFiles') || '[]'
+    );
+
+    let file = files.find(f => f.id === id);
+
+    if (!file) return;
+
+    let link = document.createElement('a');
+
+    link.href = file.data;
+
+    link.download = file.name;
+
+    link.click();
+
+}
+
+
+// DELETE FILE
+
+function deleteFile(id) {
+
+    let files = JSON.parse(
+        localStorage.getItem('mySavedFiles') || '[]'
+    );
+
+    files = files.filter(file => file.id !== id);
+
+    localStorage.setItem(
+        'mySavedFiles',
+        JSON.stringify(files)
+    );
+
+    loadFiles();
+
+    setStatus('File deleted!');
+
+}
+
+
+// HELPERS
+
+function formatSize(bytes) {
+
+    if (bytes < 1024) return bytes + ' Bytes';
+
+    if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+
+}
+
+function setStatus(message) {
+
+    document.getElementById('status').textContent = message;
+
+}
+
+</script>
+
+</body>
+</html>

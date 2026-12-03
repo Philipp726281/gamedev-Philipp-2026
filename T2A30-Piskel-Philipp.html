@@ -6,81 +6,52 @@
   <title>T2A30 Piskel - Philipp</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 32px 16px;
-      box-sizing: border-box;
-      text-align: center;
-      font-family: "Press Start 2P", monospace;
-      color: #fff;
-      /* pixel starry sky */
-      background: #1a1c2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M12 20h4v4h-4zM100 8h4v4h-4zM64 96h4v4h-4zM140 132h4v4h-4z'/%3E%3Cpath fill='%2373eff7' d='M44 56h4v4h-4zM124 68h4v4h-4zM20 124h4v4h-4z'/%3E%3Cpath fill='%23ffcd75' d='M84 36h4v12h-4zM80 40h12v4H80z'/%3E%3C/svg%3E");
-    }
-    h1 {
-      color: #ffcd75;
-      text-shadow: 4px 4px 0 #b13e53;
-      margin-bottom: 40px;
-    }
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 40px;
-    }
-    .frame {
-      width: 280px;
-      max-width: 100%;
-      margin: 0;
-      padding: 12px;
-      box-sizing: border-box;
-      background: #ef7d57;
-      /* stepped pixel border */
-      box-shadow:
-        0 -8px 0 #ef7d57, 0 8px 0 #ef7d57, -8px 0 0 #ef7d57, 8px 0 0 #ef7d57,
-        16px 16px 0 rgba(0, 0, 0, .5);
-    }
-    .picture {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 8px solid #5d275d;
-      /* checkerboard like in Piskel */
-      background: repeating-conic-gradient(#333c57 0 25%, #29366f 0 50%) 0 0 / 32px 32px;
-    }
-    .picture img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-    .empty { color: #94b0c2; font-size: 32px; }
-    figcaption {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #1a1c2c;
-    }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; text-align: center;
+      font-family: "Press Start 2P", monospace; color: #feae34; background: #2b2b33 url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27128%27%20height%3D%2764%27%20viewBox%3D%270%200%2032%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2732%27%20height%3D%2716%27%20fill%3D%27%232b2b33%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%2355555f%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%2716%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%234d4d57%27/%3E%3Crect%20x%3D%2716%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%277%27%20height%3D%277%27%20fill%3D%27%234a4a54%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%277%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%23585863%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%2724%27%20y%3D%278%27%20width%3D%278%27%20height%3D%277%27%20fill%3D%27%234a4a54%27/%3E%3Crect%20x%3D%2724%27%20y%3D%278%27%20width%3D%278%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3C/svg%3E"); }
+    h1 { align-self: center; margin: 32px 16px; padding: 16px 24px; font-size: 22px; line-height: 1.5;
+      background: #4a2f1d; border: 8px solid #c28569; box-shadow: 8px 8px 0 #0008; text-shadow: 4px 4px 0 #000; }
+    .gallery { flex: 1; display: flex; align-items: center; gap: 32px; overflow-x: auto; padding: 24px; }
+    .gallery > :first-child { margin-left: auto; }
+    .gallery > :last-child { margin-right: auto; }
+    .gallery > * { flex: none; }
+    img { image-rendering: pixelated; }
+    .art { margin: 0; }
+    .frame { padding: 12px; background: #feae34; border: 6px solid #733e39;
+      box-shadow: inset 0 0 0 6px #be772b, 12px 12px 0 #0008; }
+    .picture { width: 220px; height: 220px; display: flex; align-items: center; justify-content: center;
+      border: 6px solid #3e2731; background: repeating-conic-gradient(#3a4466 0 25%, #262b44 0 50%) 0 0 / 32px 32px; }
+    .picture img { width: 100%; height: 100%; object-fit: contain; }
+    .empty { font-size: 40px; color: #8b9bb4; }
+    figcaption { display: inline-block; margin-top: 24px; padding: 10px; font-size: 10px;
+      color: #3e2731; background: #ead4aa; border: 4px solid #733e39; }
+    .torch { width: 40px; filter: drop-shadow(0 0 16px #f77622); animation: flicker .6s steps(2) infinite; }
+    .banner { width: 70px; align-self: flex-start; }
+    @keyframes flicker { 50% { filter: drop-shadow(0 0 28px #feae34); } }
+    .floor { height: 96px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%234a2f1d%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237a5233%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%275%27%20y%3D%271%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%279%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3C/svg%3E"); border-top: 8px solid #1b1110; }
   </style>
 </head>
 <body>
-  <h1>My GIFs</h1>
+  <h1>The Royal Art Gallery</h1>
 
-  <div class="gallery">
-    <figure class="frame">
-      <div class="picture"><img src="Rocket.gif" alt="Rocket"></div>
-      <figcaption>Rocket</figcaption>
+  <main class="gallery">
+    <img class="torch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2772%27%20viewBox%3D%270%200%208%2018%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%276%27%20height%3D%273%27%20fill%3D%27%23f77622%27/%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23be4a2f%27/%3E%3Crect%20x%3D%271%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%233a3a44%27/%3E%3Crect%20x%3D%273%27%20y%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%238a5a36%27/%3E%3C/svg%3E" alt="">
+    <figure class="art">
+      <div class="frame"><div class="picture"><img src="Rocket.gif" alt="The Rocket"></div></div>
+      <figcaption>The Rocket</figcaption>
     </figure>
+    <img class="banner" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2796%27%20viewBox%3D%270%200%2014%2024%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%272%27%20fill%3D%27%23c28569%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2710%27%20height%3D%2717%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%272%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%278%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%271%27%20height%3D%2717%27%20fill%3D%27%236e1a26%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23feae34%27/%3E%3Crect%20x%3D%274%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%23feae34%27/%3E%3C/svg%3E" alt="">
+    <figure class="art">
+      <div class="frame"><div class="picture"><img src="sword-bigger.gif" alt="The Sword"></div></div>
+      <figcaption>The Sword</figcaption>
+    </figure>
+    <img class="banner" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2796%27%20viewBox%3D%270%200%2014%2024%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%272%27%20fill%3D%27%23c28569%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2710%27%20height%3D%2717%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%272%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%278%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%271%27%20height%3D%2717%27%20fill%3D%27%230b2f55%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23feae34%27/%3E%3Crect%20x%3D%274%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%23feae34%27/%3E%3C/svg%3E" alt="">
+    <figure class="art">
+      <div class="frame"><div class="picture"><span class="empty">?</span></div></div>
+      <figcaption>Coming Soon</figcaption>
+    </figure>
+    <img class="torch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2772%27%20viewBox%3D%270%200%208%2018%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%276%27%20height%3D%273%27%20fill%3D%27%23f77622%27/%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23be4a2f%27/%3E%3Crect%20x%3D%271%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%233a3a44%27/%3E%3Crect%20x%3D%273%27%20y%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%238a5a36%27/%3E%3C/svg%3E" alt="">
+  </main>
 
-    <figure class="frame">
-      <div class="picture"><img src="sword-bigger.gif" alt="Sword"></div>
-      <figcaption>Sword</figcaption>
-    </figure>
-
-    <figure class="frame">
-      <div class="picture"><span class="empty">?</span></div>
-      <figcaption>Empty</figcaption>
-    </figure>
-  </div>
+  <div class="floor"></div>
 </body>
 </html>

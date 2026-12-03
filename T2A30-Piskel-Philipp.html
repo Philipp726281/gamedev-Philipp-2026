@@ -6,167 +6,99 @@
   <title>T2A30 Piskel - Philipp</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; text-align: center;
-      font-family: "Press Start 2P", monospace; color: #feae34; background: #2b2b33 url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27128%27%20height%3D%2764%27%20viewBox%3D%270%200%2032%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2732%27%20height%3D%2716%27%20fill%3D%27%232b2b33%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%2355555f%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%2716%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%234d4d57%27/%3E%3Crect%20x%3D%2716%27%20y%3D%270%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%277%27%20height%3D%277%27%20fill%3D%27%234a4a54%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%277%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2715%27%20height%3D%277%27%20fill%3D%27%23585863%27/%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2715%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3Crect%20x%3D%2724%27%20y%3D%278%27%20width%3D%278%27%20height%3D%277%27%20fill%3D%27%234a4a54%27/%3E%3Crect%20x%3D%2724%27%20y%3D%278%27%20width%3D%278%27%20height%3D%271%27%20fill%3D%27%236a6a76%27/%3E%3C/svg%3E"); }
-    h1 { align-self: center; margin: 32px 16px; padding: 16px 24px; font-size: 22px; line-height: 1.5;
-      background: #4a2f1d; border: 8px solid #c28569; box-shadow: 8px 8px 0 #0008; text-shadow: 4px 4px 0 #000; }
-    .gallery { flex: 1; display: flex; align-items: center; gap: 32px; overflow-x: auto; padding: 24px; }
-    .gallery > :first-child { margin-left: auto; }
-    .gallery > :last-child { margin-right: auto; }
-    .gallery > * { flex: none; }
-    img { image-rendering: pixelated; }
-    .art { margin: 0; }
-    .frame { padding: 12px; background: #feae34; border: 6px solid #733e39;
-      box-shadow: inset 0 0 0 6px #be772b, 12px 12px 0 #0008; }
-    .picture { width: 220px; height: 220px; display: flex; align-items: center; justify-content: center;
-      border: 6px solid #3e2731; background: repeating-conic-gradient(#3a4466 0 25%, #262b44 0 50%) 0 0 / 32px 32px; }
-    .picture img { width: 100%; height: 100%; object-fit: contain; }
-    .empty { font-size: 40px; color: #8b9bb4; }
-    figcaption { display: inline-block; margin-top: 24px; padding: 10px; font-size: 10px;
-      color: #3e2731; background: #ead4aa; border: 4px solid #733e39; }
-    .torch { width: 40px; filter: drop-shadow(0 0 16px #f77622); animation: flicker .6s steps(2) infinite; }
-    .banner { width: 70px; align-self: flex-start; }
-    @keyframes flicker { 50% { filter: drop-shadow(0 0 28px #feae34); } }
-    .floor { height: 96px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%234a2f1d%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237a5233%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%275%27%20y%3D%271%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%279%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3C/svg%3E"); border-top: 8px solid #1b1110; }
-    .windows { display: flex; justify-content: center; flex-wrap: wrap; gap: 48px; padding: 0 16px; }
-    .bigwindow { position: relative; width: min(960px, 100%); border: 10px solid #733e39;
-      box-shadow: 0 0 0 8px #8b8b99, 0 16px 0 8px #8b8b99; margin-bottom: 16px; }
-    #view { display: block; width: 100%; image-rendering: pixelated; }
-    .bigwindow i { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px;
-      background: linear-gradient(90deg, #c0cbdc 0 25%, #8b9bb4 0 75%, #5a6988 0); }
-    .bigwindow i::before, .bigwindow i::after { content: ""; position: absolute; left: -8px; right: -8px;
-      height: 16px; background: #c0cbdc; border-bottom: 4px solid #5a6988; }
-    .bigwindow i::before { top: 0; }
-    .bigwindow i::after { bottom: 0; }
-    #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      box-sizing: border-box;
+      text-align: center;
+      font-family: "Press Start 2P", monospace;
+      color: #fff;
+      /* pixel starry sky */
+      background: #1a1c2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M12 20h4v4h-4zM100 8h4v4h-4zM64 96h4v4h-4zM140 132h4v4h-4z'/%3E%3Cpath fill='%2373eff7' d='M44 56h4v4h-4zM124 68h4v4h-4zM20 124h4v4h-4z'/%3E%3Cpath fill='%23ffcd75' d='M84 36h4v12h-4zM80 40h12v4H80z'/%3E%3C/svg%3E");
+    }
+    h1 {
+      color: #ffcd75;
+      text-shadow: 4px 4px 0 #b13e53;
+      margin-bottom: 40px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+    .frame {
+      width: 280px;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px;
+      box-sizing: border-box;
+      background: #ef7d57;
+      /* stepped pixel border */
+      box-shadow:
+        0 -8px 0 #ef7d57, 0 8px 0 #ef7d57, -8px 0 0 #ef7d57, 8px 0 0 #ef7d57,
+        16px 16px 0 rgba(0, 0, 0, .5);
+    }
+    .picture {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid #5d275d;
+      /* checkerboard like in Piskel */
+      background: repeating-conic-gradient(#333c57 0 25%, #29366f 0 50%) 0 0 / 32px 32px;
+    }
+    .picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .empty { color: #94b0c2; font-size: 32px; }
+    figcaption {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #1a1c2c;
+    }
+    /* small space animations */
+    body { animation: stars 20s linear infinite; overflow-x: hidden; }
+    @keyframes stars { to { background-position: -160px 160px; } }
+    h1 { animation: bob 3s ease-in-out infinite; }
+    .frame { animation: bob 4s ease-in-out infinite; }
+    .frame:nth-child(2) { animation-delay: -1.3s; }
+    .frame:nth-child(3) { animation-delay: -2.6s; }
+    @keyframes bob { 50% { translate: 0 -12px; } }
+    .empty { animation: blink 1.4s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .shoot { position: fixed; top: 8%; right: -40px; width: 8px; height: 8px; background: #fff; pointer-events: none;
+      box-shadow: 8px -4px #73eff7, 16px -8px #73eff7aa, 24px -12px #73eff766, 32px -16px #73eff733;
+      animation: shoot 6s linear infinite; opacity: 0; }
+    .shoot.two { top: 45%; animation-delay: 3s; }
+    @keyframes shoot { 0% { transform: translate(0, 0); opacity: 1; }
+      25%, 100% { transform: translate(-120vw, 60vw); opacity: 0; } }
   </style>
 </head>
 <body>
-  <h1>The Pixel Art Gallery</h1>
+  <h1>My GIFs</h1>
 
-  <section class="windows">
-    <div class="bigwindow">
-      <canvas id="view" width="240" height="72" aria-label="Village, wheat field and trees moving in the wind"></canvas>
-      <i style="left: 33.3%"></i><i style="left: 66.6%"></i>
-    </div>
-  </section>
+  <div class="gallery">
+    <figure class="frame">
+      <div class="picture"><img src="Rocket.gif" alt="Rocket"></div>
+      <figcaption>Rocket</figcaption>
+    </figure>
 
-  <main class="gallery">
-    <img class="torch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2772%27%20viewBox%3D%270%200%208%2018%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%276%27%20height%3D%273%27%20fill%3D%27%23f77622%27/%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23be4a2f%27/%3E%3Crect%20x%3D%271%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%233a3a44%27/%3E%3Crect%20x%3D%273%27%20y%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%238a5a36%27/%3E%3C/svg%3E" alt="">
-    <figure class="art">
-      <div class="frame"><div class="picture"><img src="Rocket.gif" alt="The Rocket"></div></div>
-      <figcaption>The Rocket</figcaption>
+    <figure class="frame">
+      <div class="picture"><img src="sword-bigger.gif" alt="Sword"></div>
+      <figcaption>Sword</figcaption>
     </figure>
-    <img class="banner" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2796%27%20viewBox%3D%270%200%2014%2024%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%272%27%20fill%3D%27%23c28569%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2710%27%20height%3D%2717%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%272%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%278%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23a22633%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%271%27%20height%3D%2717%27%20fill%3D%27%236e1a26%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23feae34%27/%3E%3Crect%20x%3D%274%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%23feae34%27/%3E%3C/svg%3E" alt="">
-    <figure class="art">
-      <div class="frame"><div class="picture"><img src="sword-bigger.gif" alt="The Sword"></div></div>
-      <figcaption>The Sword</figcaption>
-    </figure>
-    <img class="banner" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2756%27%20height%3D%2796%27%20viewBox%3D%270%200%2014%2024%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%272%27%20fill%3D%27%23c28569%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2710%27%20height%3D%2717%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%272%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%278%27%20y%3D%2719%27%20width%3D%274%27%20height%3D%273%27%20fill%3D%27%23124e89%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%271%27%20height%3D%2717%27%20fill%3D%27%230b2f55%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23feae34%27/%3E%3Crect%20x%3D%274%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%23feae34%27/%3E%3C/svg%3E" alt="">
-    <figure class="art">
-      <div class="frame"><div class="picture"><span class="empty">?</span></div></div>
-      <figcaption>Coming Soon</figcaption>
-    </figure>
-    <img class="torch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2772%27%20viewBox%3D%270%200%208%2018%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%276%27%20height%3D%273%27%20fill%3D%27%23f77622%27/%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23be4a2f%27/%3E%3Crect%20x%3D%271%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%233a3a44%27/%3E%3Crect%20x%3D%273%27%20y%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%238a5a36%27/%3E%3C/svg%3E" alt="">
-  </main>
 
-  <div class="floor"></div>
-  <canvas id="dust"></canvas>
-  <script>
-    const ctx = id => document.getElementById(id).getContext('2d');
-    const view = ctx('view'), dust = ctx('dust');
-    function box(c, x, y, w, h, color) {
-      c.fillStyle = color;
-      c.fillRect(Math.round(x), Math.round(y), w, h);
-    }
-    function person(c, x, y, color, t) {
-      const step = Math.floor(t * 6) % 2;
-      box(c, x + 1, y, 3, 3, '#e8b796');
-      box(c, x, y + 3, 5, 5, color);
-      box(c, x + (step ? 0 : 1), y + 8, 1, 3, '#262b44');
-      box(c, x + (step ? 4 : 3), y + 8, 1, 3, '#262b44');
-    }
-    // a detailed tree: trunk, branches and many leaf clusters that sway
-    function tree(c, x, ground, t) {
-      const gust = Math.sin(t * 1.7 + x) + Math.sin(t * 3.1 + x) * .5;
-      for (let i = 0; i < 28; i++)
-        box(c, x + gust * (i / 28) ** 2, ground - i, i < 4 ? 7 - i : 4, 1, '#733e39');
-      for (let i = 0; i < 28; i += 3) box(c, x + 1, ground - i, 1, 2, '#3e2731');
-      for (let i = 0; i < 9; i++) {
-        box(c, x - i + gust, ground - 20 - i, 2, 2, '#733e39');
-        box(c, x + 3 + i + gust, ground - 24 - i, 2, 2, '#733e39');
-      }
-      const clusters = [[-11, -31], [12, -35], [2, -30], [-6, -40], [8, -43], [1, -49], [-14, -37], [17, -29], [2, -39]];
-      clusters.forEach(([dx, dy], i) => {
-        const lx = x + dx + gust * 1.5 + Math.sin(t * 4 + i) * .7, ly = ground + dy;
-        for (const [ox, oy, w, h, col] of [[-6, -2, 14, 7, '#193c3e'], [-4, -4, 10, 9, '#265c42'],
-          [-4, -4, 7, 5, '#3e8948'], [-3, -4, 3, 2, '#63c74d'], [2, -1, 2, 1, '#63c74d']])
-          box(c, lx + ox, ly + oy, w, h, col);
-      });
-      for (let i = 0; i < 9; i++) {
-        const age = (t * .2 + i / 9) % 1;
-        box(c, x - 8 + (i * 7) % 22 + age * 50 + Math.sin(t * 4 + i) * 3,
-          ground - 38 + (i * 5) % 12 + age * 38, 2, Math.floor(t * 5 + i) % 2 + 1, i % 2 ? '#63c74d' : '#feae34');
-      }
-    }
-    function drawView(t) {
-      const c = view;
-      box(c, 0, 0, 240, 72, '#63c7f2');
-      box(c, 214, 7, 8, 8, '#fee761');
-      for (const [start, y] of [[10, 9], [90, 18], [180, 7], [250, 22]]) {
-        const x = (start + t * 3) % 280 - 20;
-        box(c, x, y, 16, 4, '#fff');
-        box(c, x + 3, y - 3, 8, 3, '#fff');
-      }
-      for (let x = 0; x < 240; x++) {
-        const y = 40 + Math.round(Math.sin(x * .04) * 5);
-        box(c, x, y, 1, 72 - y, '#3e8948');
-      }
-      for (const [x, y] of [[8, 34], [34, 30], [60, 36]]) {
-        box(c, x, y, 16, 56 - y, '#ead4aa');
-        for (let i = 0; i < 6; i++) box(c, x - 2 + i * 2, y - i - 1, 20 - i * 4, 1, '#a22633');
-        box(c, x + 6, 49, 4, 7, '#733e39');
-        box(c, x + 2, y + 3, 3, 3, '#124e89');
-      }
-      box(c, 0, 56, 90, 16, '#8b9bb4');
-      box(c, 90, 48, 150, 24, '#b86f50');
-      for (let row = 0; row < 4; row++) {
-        for (let x = 90; x < 240; x += 3) {
-          const bend = Math.sin(t * 3 - x * .12 + row) * 2 + 1;
-          const base = 54 + row * 6, px = x + (row % 2);
-          box(c, px, base - 4, 1, 8, '#be772b');
-          box(c, px + bend / 2, base - 7, 1, 3, '#feae34');
-          box(c, px + bend, base - 10, 2, 4, '#fee761');
-        }
-      }
-      tree(c, 104, 58, t);
-      tree(c, 196, 66, t);
-      person(c, (t * 8) % 100 - 8, 53, '#a22633', t);
-      person(c, 90 - (t * 6 + 30) % 100, 57, '#124e89', t + .1);
-      person(c, (t * 5 + 60) % 100 - 8, 60, '#68386c', t + .2);
-      for (let i = 0; i < 7; i++)
-        box(c, (t * 45 + i * 43) % 280 - 20, 10 + (i * 13) % 45, 10, 1, '#ffffff88');
-    }
-    function drawDust(t) {
-      const w = Math.ceil(innerWidth / 4), h = Math.ceil(innerHeight / 4);
-      if (dust.canvas.width !== w || dust.canvas.height !== h) {
-        dust.canvas.width = w;
-        dust.canvas.height = h;
-      }
-      dust.clearRect(0, 0, w, h);
-      for (let i = 0; i < 40; i++) {
-        const x = (i * 53 + Math.sin(t + i) * 6 + w) % w;
-        const y = h - (i * 29 + t * (2 + i % 4)) % h;
-        box(dust, x, y, 1, 1, i % 3 ? '#feae3499' : '#ffffff66');
-      }
-    }
-    function loop(ms) {
-      const t = ms / 1000;
-      drawView(t);
-      drawDust(t);
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  </script>
+    <figure class="frame">
+      <div class="picture"><span class="empty">?</span></div>
+      <figcaption>Empty</figcaption>
+    </figure>
+  </div>
+  <div class="shoot"></div>
+  <div class="shoot two"></div>
 </body>
 </html>

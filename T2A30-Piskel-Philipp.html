@@ -28,10 +28,20 @@
     .banner { width: 70px; align-self: flex-start; }
     @keyframes flicker { 50% { filter: drop-shadow(0 0 28px #feae34); } }
     .floor { height: 96px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%234a2f1d%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237a5233%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%275%27%20y%3D%271%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%279%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3C/svg%3E"); border-top: 8px solid #1b1110; }
+    .windows { display: flex; justify-content: center; flex-wrap: wrap; gap: 48px; padding: 0 16px; }
+    .window { width: 288px; max-width: 100%; image-rendering: pixelated; border: 10px solid #733e39;
+      border-radius: 144px 144px 0 0; box-shadow: 0 0 0 6px #8b8b99, 0 14px 0 6px #8b8b99; }
+    #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
   </style>
 </head>
 <body>
-  <h1>The Royal Art Gallery</h1>
+  <h1>The Pixel Art Gallery</h1>
+
+  <section class="windows">
+    <canvas class="window" id="village" width="72" height="56" aria-label="People walking"></canvas>
+    <canvas class="window" id="wheat" width="72" height="56" aria-label="Wheat field in the wind"></canvas>
+    <canvas class="window" id="tree" width="72" height="56" aria-label="Tree losing leaves"></canvas>
+  </section>
 
   <main class="gallery">
     <img class="torch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2772%27%20viewBox%3D%270%200%208%2018%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%276%27%20height%3D%273%27%20fill%3D%27%23f77622%27/%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%23ffe478%27/%3E%3Crect%20x%3D%272%27%20y%3D%277%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23be4a2f%27/%3E%3Crect%20x%3D%271%27%20y%3D%278%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27%233a3a44%27/%3E%3Crect%20x%3D%273%27%20y%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%238a5a36%27/%3E%3C/svg%3E" alt="">
@@ -53,5 +63,97 @@
   </main>
 
   <div class="floor"></div>
+  <canvas id="dust"></canvas>
+  <script>
+    const ctx = id => document.getElementById(id).getContext('2d');
+    const village = ctx('village'), wheat = ctx('wheat'), tree = ctx('tree'), dust = ctx('dust');
+    function box(c, x, y, w, h, color) {
+      c.fillStyle = color;
+      c.fillRect(Math.round(x), Math.round(y), w, h);
+    }
+    function sky(c, t) {
+      box(c, 0, 0, 72, 56, '#63c7f2');
+      box(c, 58, 7, 6, 6, '#fee761');
+      for (const [start, y] of [[5, 10], [48, 18]]) {
+        const x = (start + t * 3) % 96 - 20;
+        box(c, x, y, 14, 4, '#fff');
+        box(c, x + 3, y - 3, 7, 3, '#fff');
+      }
+    }
+    function person(c, x, y, color, t) {
+      const step = Math.floor(t * 6) % 2;
+      box(c, x + 1, y, 3, 3, '#e8b796');
+      box(c, x, y + 3, 5, 5, color);
+      box(c, x + (step ? 0 : 1), y + 8, 1, 3, '#262b44');
+      box(c, x + (step ? 4 : 3), y + 8, 1, 3, '#262b44');
+    }
+    function drawVillage(t) {
+      const c = village;
+      sky(c, t);
+      for (const [x, y] of [[4, 26], [30, 22], [54, 28]]) {
+        box(c, x, y, 16, 44 - y, '#ead4aa');
+        for (let i = 0; i < 6; i++) box(c, x - 2 + i * 2, y - i - 1, 20 - i * 4, 1, '#a22633');
+        box(c, x + 6, 37, 4, 7, '#733e39');
+      }
+      box(c, 0, 44, 72, 12, '#8b9bb4');
+      person(c, (t * 8) % 84 - 6, 39, '#a22633', t);
+      person(c, 78 - (t * 6 + 30) % 84, 42, '#3e8948', t + .1);
+      person(c, (t * 5 + 55) % 84 - 6, 44, '#124e89', t + .2);
+    }
+    function drawWheat(t) {
+      const c = wheat;
+      sky(c, t * 2);
+      box(c, 0, 30, 72, 26, '#b86f50');
+      for (let row = 0; row < 4; row++) {
+        for (let x = -2; x < 74; x += 3) {
+          const bend = Math.sin(t * 3 - x * .15 + row) * 2 + 1;
+          const base = 38 + row * 6, px = x + (row % 2);
+          box(c, px, base - 4, 1, 8, '#be772b');
+          box(c, px + bend / 2, base - 7, 1, 3, '#feae34');
+          box(c, px + bend, base - 10, 2, 4, '#fee761');
+        }
+      }
+      for (let i = 0; i < 4; i++)
+        box(c, (t * 40 + i * 31) % 110 - 20, 14 + i * 5, 9, 1, '#ffffffaa');
+    }
+    function drawTree(t) {
+      const c = tree, sway = Math.sin(t * 1.8) * 2;
+      sky(c, t);
+      box(c, 0, 46, 72, 10, '#3e8948');
+      box(c, 27, 28, 6, 20, '#733e39');
+      for (const [x, y, w, h] of [[16, 20, 30, 12], [20, 13, 22, 8], [25, 8, 12, 6]]) {
+        box(c, x + sway, y, w, h, '#265c42');
+        box(c, x + sway + 2, y + 1, w - 8, h - 4, '#3e8948');
+      }
+      for (let i = 0; i < 12; i++) {
+        const age = (t * .25 + i / 12) % 1;
+        const x = 18 + (i * 7) % 26 + age * 45 + Math.sin(t * 4 + i) * 3;
+        const y = 18 + (i * 5) % 12 + age * 30;
+        box(c, x, y, 2, Math.floor(t * 5 + i) % 2 + 1, i % 2 ? '#f77622' : '#feae34');
+      }
+    }
+    function drawDust(t) {
+      const w = Math.ceil(innerWidth / 4), h = Math.ceil(innerHeight / 4);
+      if (dust.canvas.width !== w || dust.canvas.height !== h) {
+        dust.canvas.width = w;
+        dust.canvas.height = h;
+      }
+      dust.clearRect(0, 0, w, h);
+      for (let i = 0; i < 40; i++) {
+        const x = (i * 53 + Math.sin(t + i) * 6 + w) % w;
+        const y = h - (i * 29 + t * (2 + i % 4)) % h;
+        box(dust, x, y, 1, 1, i % 3 ? '#feae3499' : '#ffffff66');
+      }
+    }
+    function loop(ms) {
+      const t = ms / 1000;
+      drawVillage(t);
+      drawWheat(t);
+      drawTree(t);
+      drawDust(t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
 </body>
 </html>

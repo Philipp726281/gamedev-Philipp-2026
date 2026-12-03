@@ -29,8 +29,15 @@
     @keyframes flicker { 50% { filter: drop-shadow(0 0 28px #feae34); } }
     .floor { height: 96px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%234a2f1d%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237a5233%27/%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%275%27%20y%3D%271%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3Crect%20x%3D%2712%27%20y%3D%279%27%20width%3D%271%27%20height%3D%277%27%20fill%3D%27%232c1b10%27/%3E%3C/svg%3E"); border-top: 8px solid #1b1110; }
     .windows { display: flex; justify-content: center; flex-wrap: wrap; gap: 48px; padding: 0 16px; }
-    .window { width: 288px; max-width: 100%; image-rendering: pixelated; border: 10px solid #733e39;
-      border-radius: 144px 144px 0 0; box-shadow: 0 0 0 6px #8b8b99, 0 14px 0 6px #8b8b99; }
+    .bigwindow { position: relative; width: min(960px, 100%); border: 10px solid #733e39;
+      box-shadow: 0 0 0 8px #8b8b99, 0 16px 0 8px #8b8b99; margin-bottom: 16px; }
+    #view { display: block; width: 100%; image-rendering: pixelated; }
+    .bigwindow i { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px;
+      background: linear-gradient(90deg, #c0cbdc 0 25%, #8b9bb4 0 75%, #5a6988 0); }
+    .bigwindow i::before, .bigwindow i::after { content: ""; position: absolute; left: -8px; right: -8px;
+      height: 16px; background: #c0cbdc; border-bottom: 4px solid #5a6988; }
+    .bigwindow i::before { top: 0; }
+    .bigwindow i::after { bottom: 0; }
     #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
   </style>
 </head>
@@ -38,9 +45,10 @@
   <h1>The Pixel Art Gallery</h1>
 
   <section class="windows">
-    <canvas class="window" id="village" width="72" height="56" aria-label="People walking"></canvas>
-    <canvas class="window" id="wheat" width="72" height="56" aria-label="Wheat field in the wind"></canvas>
-    <canvas class="window" id="tree" width="72" height="56" aria-label="Tree losing leaves"></canvas>
+    <div class="bigwindow">
+      <canvas id="view" width="240" height="72" aria-label="Village, wheat field and trees moving in the wind"></canvas>
+      <i style="left: 33.3%"></i><i style="left: 66.6%"></i>
+    </div>
   </section>
 
   <main class="gallery">
@@ -66,19 +74,10 @@
   <canvas id="dust"></canvas>
   <script>
     const ctx = id => document.getElementById(id).getContext('2d');
-    const village = ctx('village'), wheat = ctx('wheat'), tree = ctx('tree'), dust = ctx('dust');
+    const view = ctx('view'), dust = ctx('dust');
     function box(c, x, y, w, h, color) {
       c.fillStyle = color;
       c.fillRect(Math.round(x), Math.round(y), w, h);
-    }
-    function sky(c, t) {
-      box(c, 0, 0, 72, 56, '#63c7f2');
-      box(c, 58, 7, 6, 6, '#fee761');
-      for (const [start, y] of [[5, 10], [48, 18]]) {
-        const x = (start + t * 3) % 96 - 20;
-        box(c, x, y, 14, 4, '#fff');
-        box(c, x + 3, y - 3, 7, 3, '#fff');
-      }
     }
     function person(c, x, y, color, t) {
       const step = Math.floor(t * 6) % 2;
@@ -87,50 +86,66 @@
       box(c, x + (step ? 0 : 1), y + 8, 1, 3, '#262b44');
       box(c, x + (step ? 4 : 3), y + 8, 1, 3, '#262b44');
     }
-    function drawVillage(t) {
-      const c = village;
-      sky(c, t);
-      for (const [x, y] of [[4, 26], [30, 22], [54, 28]]) {
-        box(c, x, y, 16, 44 - y, '#ead4aa');
-        for (let i = 0; i < 6; i++) box(c, x - 2 + i * 2, y - i - 1, 20 - i * 4, 1, '#a22633');
-        box(c, x + 6, 37, 4, 7, '#733e39');
+    // a detailed tree: trunk, branches and many leaf clusters that sway
+    function tree(c, x, ground, t) {
+      const gust = Math.sin(t * 1.7 + x) + Math.sin(t * 3.1 + x) * .5;
+      for (let i = 0; i < 28; i++)
+        box(c, x + gust * (i / 28) ** 2, ground - i, i < 4 ? 7 - i : 4, 1, '#733e39');
+      for (let i = 0; i < 28; i += 3) box(c, x + 1, ground - i, 1, 2, '#3e2731');
+      for (let i = 0; i < 9; i++) {
+        box(c, x - i + gust, ground - 20 - i, 2, 2, '#733e39');
+        box(c, x + 3 + i + gust, ground - 24 - i, 2, 2, '#733e39');
       }
-      box(c, 0, 44, 72, 12, '#8b9bb4');
-      person(c, (t * 8) % 84 - 6, 39, '#a22633', t);
-      person(c, 78 - (t * 6 + 30) % 84, 42, '#3e8948', t + .1);
-      person(c, (t * 5 + 55) % 84 - 6, 44, '#124e89', t + .2);
+      const clusters = [[-11, -31], [12, -35], [2, -30], [-6, -40], [8, -43], [1, -49], [-14, -37], [17, -29], [2, -39]];
+      clusters.forEach(([dx, dy], i) => {
+        const lx = x + dx + gust * 1.5 + Math.sin(t * 4 + i) * .7, ly = ground + dy;
+        for (const [ox, oy, w, h, col] of [[-6, -2, 14, 7, '#193c3e'], [-4, -4, 10, 9, '#265c42'],
+          [-4, -4, 7, 5, '#3e8948'], [-3, -4, 3, 2, '#63c74d'], [2, -1, 2, 1, '#63c74d']])
+          box(c, lx + ox, ly + oy, w, h, col);
+      });
+      for (let i = 0; i < 9; i++) {
+        const age = (t * .2 + i / 9) % 1;
+        box(c, x - 8 + (i * 7) % 22 + age * 50 + Math.sin(t * 4 + i) * 3,
+          ground - 38 + (i * 5) % 12 + age * 38, 2, Math.floor(t * 5 + i) % 2 + 1, i % 2 ? '#63c74d' : '#feae34');
+      }
     }
-    function drawWheat(t) {
-      const c = wheat;
-      sky(c, t * 2);
-      box(c, 0, 30, 72, 26, '#b86f50');
+    function drawView(t) {
+      const c = view;
+      box(c, 0, 0, 240, 72, '#63c7f2');
+      box(c, 214, 7, 8, 8, '#fee761');
+      for (const [start, y] of [[10, 9], [90, 18], [180, 7], [250, 22]]) {
+        const x = (start + t * 3) % 280 - 20;
+        box(c, x, y, 16, 4, '#fff');
+        box(c, x + 3, y - 3, 8, 3, '#fff');
+      }
+      for (let x = 0; x < 240; x++) {
+        const y = 40 + Math.round(Math.sin(x * .04) * 5);
+        box(c, x, y, 1, 72 - y, '#3e8948');
+      }
+      for (const [x, y] of [[8, 34], [34, 30], [60, 36]]) {
+        box(c, x, y, 16, 56 - y, '#ead4aa');
+        for (let i = 0; i < 6; i++) box(c, x - 2 + i * 2, y - i - 1, 20 - i * 4, 1, '#a22633');
+        box(c, x + 6, 49, 4, 7, '#733e39');
+        box(c, x + 2, y + 3, 3, 3, '#124e89');
+      }
+      box(c, 0, 56, 90, 16, '#8b9bb4');
+      box(c, 90, 48, 150, 24, '#b86f50');
       for (let row = 0; row < 4; row++) {
-        for (let x = -2; x < 74; x += 3) {
-          const bend = Math.sin(t * 3 - x * .15 + row) * 2 + 1;
-          const base = 38 + row * 6, px = x + (row % 2);
+        for (let x = 90; x < 240; x += 3) {
+          const bend = Math.sin(t * 3 - x * .12 + row) * 2 + 1;
+          const base = 54 + row * 6, px = x + (row % 2);
           box(c, px, base - 4, 1, 8, '#be772b');
           box(c, px + bend / 2, base - 7, 1, 3, '#feae34');
           box(c, px + bend, base - 10, 2, 4, '#fee761');
         }
       }
-      for (let i = 0; i < 4; i++)
-        box(c, (t * 40 + i * 31) % 110 - 20, 14 + i * 5, 9, 1, '#ffffffaa');
-    }
-    function drawTree(t) {
-      const c = tree, sway = Math.sin(t * 1.8) * 2;
-      sky(c, t);
-      box(c, 0, 46, 72, 10, '#3e8948');
-      box(c, 27, 28, 6, 20, '#733e39');
-      for (const [x, y, w, h] of [[16, 20, 30, 12], [20, 13, 22, 8], [25, 8, 12, 6]]) {
-        box(c, x + sway, y, w, h, '#265c42');
-        box(c, x + sway + 2, y + 1, w - 8, h - 4, '#3e8948');
-      }
-      for (let i = 0; i < 12; i++) {
-        const age = (t * .25 + i / 12) % 1;
-        const x = 18 + (i * 7) % 26 + age * 45 + Math.sin(t * 4 + i) * 3;
-        const y = 18 + (i * 5) % 12 + age * 30;
-        box(c, x, y, 2, Math.floor(t * 5 + i) % 2 + 1, i % 2 ? '#f77622' : '#feae34');
-      }
+      tree(c, 104, 58, t);
+      tree(c, 196, 66, t);
+      person(c, (t * 8) % 100 - 8, 53, '#a22633', t);
+      person(c, 90 - (t * 6 + 30) % 100, 57, '#124e89', t + .1);
+      person(c, (t * 5 + 60) % 100 - 8, 60, '#68386c', t + .2);
+      for (let i = 0; i < 7; i++)
+        box(c, (t * 45 + i * 43) % 280 - 20, 10 + (i * 13) % 45, 10, 1, '#ffffff88');
     }
     function drawDust(t) {
       const w = Math.ceil(innerWidth / 4), h = Math.ceil(innerHeight / 4);
@@ -147,9 +162,7 @@
     }
     function loop(ms) {
       const t = ms / 1000;
-      drawVillage(t);
-      drawWheat(t);
-      drawTree(t);
+      drawView(t);
       drawDust(t);
       requestAnimationFrame(loop);
     }

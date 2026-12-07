@@ -46,22 +46,34 @@ function myCheckHit(){
       myScore -= 1
    }   
 
+   if ( myHitOther('myBullet01','myImg02') ){
+      clearInterval(myGun01)
+      document.getElementById('myBullet01').style.left = '-200px'
+      document.all.myText01.value = 'You shot myImg02'  
+      myScore += 1
+   }   
+
    if ( myHitOther('myBullet01','myImg03') ){
       clearInterval(myGun01)
       document.getElementById('myBullet01').style.left = '-200px'
       document.all.myText01.value = 'You shot myImg03'  
       myScore += 1
    }   
-   
+
+   if ( myHitOther('myBullet02','myImg02') ){
+      clearInterval(myGun02)
+      document.getElementById('myBullet02').style.left = '-200px'
+      document.all.myText01.value = 'You shot myImg02'  
+      myScore += 1
+   }   
+
    if ( myHitOther('myBullet02','myImg03') ){
       clearInterval(myGun02)
       document.getElementById('myBullet02').style.left = '-200px'
       document.all.myText01.value = 'You shot myImg03'  
       myScore += 1
    }   
-   
 
-   
   // you LOSE refresh the page
    if (myScore <= 0){
     document.all.myText01.value = 'You Lose scrore at zero!'  
@@ -197,8 +209,8 @@ if (myShooting == 1){
 
 
 <img id="myImg01" src="images/player.png"  style="position:absolute; width:100px; height:80px; left: 10px; top:190px;">
-<img id="myImg02" src="images/player.png"  style="position:absolute; width:100px; height:80px; left:350px; top:190px;">
-<img id="myImg03" src="images/player.png"  style="position:absolute; width:100px; height:80px; left:500px; top:190px;">
+<img id="myImg02" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:350px; top:190px;">
+<img id="myImg03" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:500px; top:190px;">
 <img id="myImg04" src="images/player.png"  style="position:absolute; width:100px; height:80px; left:500px; top:400px;">
 
 

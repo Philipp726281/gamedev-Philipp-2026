@@ -100,7 +100,13 @@ function myCheckHit(){
       document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + 10 + 'px'
    }  
 
-   // put more here
+   if (event.key == 'a') {  // a = go left
+     document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) - 10 + 'px'
+   }
+
+   if (event.key == 'w') {  // w = go up
+     document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
+   }
 
 
 
@@ -111,7 +117,7 @@ function myCheckHit(){
 
 
 
-<h1 align=center><font color=Yellow>t2a26-bullet-fred.html.html</font></h1>
+<h1 align=center><font color=Yellow>T2A26 - Bullet - Philipp</font></h1>
 
 <input id="myText01" type=text value="" size=50 placeholder="Feedback here"><br>
 
@@ -126,6 +132,16 @@ function myCheckHit(){
     
 }">
 
+
+<input type=button value="Left" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
+  document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) - 10 + 'px'
+  myCheckHit()     // checks for all collisions
+}">
+
+<input type=button value="Up" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
+  document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
+  myCheckHit()     // checks for all collisions
+}">
 
 <input type=button value="Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
   document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'

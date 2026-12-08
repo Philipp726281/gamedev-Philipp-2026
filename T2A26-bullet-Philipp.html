@@ -74,28 +74,6 @@ function myCheckHit(){
       myScore += 1
    }   
 
-   // extra random enemies: touching = minus 1, shooting = plus 1
-   for (let n = 5; n <= 7; n++){
-      let enemy = 'myImg0' + n
-      if ( myHitOther('myImg01', enemy) ){
-         document.getElementById('myImg01').style.left = '20px'
-         document.all.myText01.value = 'You hit ' + enemy
-         myScore -= 1
-      }
-      if ( myHitOther('myBullet01', enemy) ){
-         clearInterval(myGun01)
-         document.getElementById('myBullet01').style.left = '-200px'
-         document.all.myText01.value = 'You shot ' + enemy
-         myScore += 1
-      }
-      if ( myHitOther('myBullet02', enemy) ){
-         clearInterval(myGun02)
-         document.getElementById('myBullet02').style.left = '-200px'
-         document.all.myText01.value = 'You shot ' + enemy
-         myScore += 1
-      }
-   }
-
   // you LOSE refresh the page
    if (myScore <= 0){
     document.all.myText01.value = 'You Lose scrore at zero!'  
@@ -235,21 +213,6 @@ if (myShooting == 1){
 <img id="myImg03" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:500px; top:190px;">
 <img id="myImg04" src="images/goal.png"  style="position:absolute; width:80px; height:80px; left:500px; top:400px;">
 
-
-<img id="myImg05" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:350px; top:300px;">
-<img id="myImg06" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:350px; top:300px;">
-<img id="myImg07" src="images/enemy.png"  style="position:absolute; width:100px; height:74px; left:350px; top:300px;">
-
-<script>
-   // put the extra enemies at random places (not on the goal)
-   for (let n = 5; n <= 7; n++){
-      let e = document.getElementById("myImg0" + n)
-      do {
-         e.style.left = 250 + Math.floor(Math.random() * 650) + "px"
-         e.style.top  = 130 + Math.floor(Math.random() * 430) + "px"
-      } while (myHitOther("myImg0" + n, "myImg04"))
-   }
-</script>
 
 <img id="myBullet01" src="images/player.png"  style="position:absolute; width:10px; height:10px; left: 130px; top:190px;">
 <img id="myBullet02" src="images/player.png"  style="position:absolute; width:10px; height:10px; left: 150px; top:190px;">

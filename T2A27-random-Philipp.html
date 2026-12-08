@@ -1,20 +1,33 @@
 
 
-<body id="myBody" onLoad="{
+<body id="myBody" onkeydown="{
+   if (event.key == 'd') {document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'}
+   if (event.key == 'a') {document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) - 10 + 'px'}
+   if (event.key == 's') {document.getElementById('myImg01').style.top  = parseInt(document.getElementById('myImg01').style.top)  + 10 + 'px'}
+   if (event.key == 'w') {document.getElementById('myImg01').style.top  = parseInt(document.getElementById('myImg01').style.top)  - 10 + 'px'}
+   myCheckHit()
+}" onLoad="{
 
   clearInterval(myTimer02)
   myTimer02 = setInterval(function(){
-     let my02x = Math.floor((Math.random() * 20) - 9) 
-     let my02y = Math.floor((Math.random() * 20) - 9) 
-     document.getElementById('myImg02').style.left = parseInt(document.getElementById('myImg02').style.left) + my02x + 'px'
-     document.getElementById('myImg02').style.top  = parseInt(document.getElementById('myImg02').style.top)  + my02y + 'px'
+     for (let id of ['myImg02', 'myImg03']){
+        let enemy = document.getElementById(id)
+        let myx = Math.floor((Math.random() * 20) - 9)     // random step left or right
+        let myy = Math.floor((Math.random() * 20) - 9)     // random step up or down
+        let newLeft = parseInt(enemy.style.left) + myx
+        let newTop  = parseInt(enemy.style.top)  + myy
+        if (newLeft < 0 || newLeft > window.innerWidth - enemy.width) {newLeft = parseInt(enemy.style.left)}
+        if (newTop  < 130 || newTop > window.innerHeight - enemy.height) {newTop = parseInt(enemy.style.top)}
+        enemy.style.left = newLeft + 'px'
+        enemy.style.top  = newTop  + 'px'
+     }
      myCheckHit()     // checks for all collisions
   }, 50)
 
 
-}" style="background-repeat:repeat; background-size: 80%" background="myBackground01.jpg">
+}" style="background-repeat:repeat; background-size: 80%" background="images/background.jpg">
 
-<h1 align=center><font color=red>t2a27-random-fred.html</font></h1>
+<h1 align=center><font color=red>T2A27 - Random - Philipp</font></h1>
 
 
 <script>
@@ -100,6 +113,16 @@ function myCheckHit(){
 }">
 
 
+<input type=button value="Left" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
+  document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) - 10 + 'px'
+  myCheckHit()     // checks for all collisions
+}">
+
+<input type=button value="Up" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
+  document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) - 10 + 'px'
+  myCheckHit()     // checks for all collisions
+}">
+
 <input type=button value="Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
   document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'
   myCheckHit()     // checks for all collisions
@@ -124,8 +147,8 @@ function myCheckHit(){
 }"><br><br>
 
 
-<img id="myImg01" src="myImgNew.jpg" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
-<img id="myImg02" src="myImgNew.jpg" title="myImg02" style="position:absolute; width:100px;  height:80px; left:350px; top:190px;">
-<img id="myImg03" src="myImgNew.jpg" title="myImg03" style="position:absolute; width:100px; height:80px;  left:500px; top:190px;">
-<img id="myImg04" src="myImgNew.jpg" title="myImg04" style="position:absolute; width:100px; height:80px; left:500px; top:400px;">
+<img id="myImg01" src="images/player.png" title="myImg01" style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
+<img id="myImg02" src="images/enemy.png" title="myImg02" style="position:absolute; width:100px; height:74px; left:350px; top:190px;">
+<img id="myImg03" src="images/enemy.png" title="myImg03" style="position:absolute; width:100px; height:74px;  left:500px; top:190px;">
+<img id="myImg04" src="images/goal.png" title="myImg04" style="position:absolute; width:80px; height:80px; left:500px; top:400px;">
 

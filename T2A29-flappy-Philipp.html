@@ -1,15 +1,15 @@
-<body id="myBody" style="background-repeat:repeat; background-size: 80%" background="images/background.jpg" onload="myAuto()">
+<body id="myBody" style="margin:0; background-repeat:repeat; background-size:cover;" background="images/background.jpg" onload="myStartGame()">
 
-<h1 align=center><font color=red>T2A29 - Flappy - Philipp</font></h1>
+<h1 align=center style="margin:8px 0; color:red;">T2A29 - Flappy - Philipp</h1>
 
-<div align=center>
+<div align=center style="margin:5px;">
   Press SPACE, UP or click FLAP to fly upwards!
   <br><br>
   <input type=button value="FLAP UP" onclick="myFlap()">
   <input type=button value="Restart" onclick="myRestart()">
 </div>
 
-<div id="myMessage" align=center style="font-size:18px; color:green; font-weight:bold; margin:10px;">
+<div id="myMessage" align=center style="font-size:18px; color:green; font-weight:bold; margin:5px;">
    Fly to the flag!
 </div>
 
@@ -19,9 +19,9 @@
    let myClock
    let myGravity = 0.35
    let myVelocity = 0
-   let mySpeed = 3
+   let mySpeed = 4
    let myGameOver = false
-   let myGameHeight = 600
+   let myGameHeight = 500
    let myPlayerSize = 55
 
    // global functions here
@@ -41,10 +41,42 @@
    }
 
 
+   function mySetGame(){
+      let game = document.getElementById('myGame')
+      let w = game.clientWidth
+      let h = game.clientHeight
+      myGameHeight = h
+
+      // Player and finish flag
+      document.getElementById('myImg01').style.left = Math.round(w * 0.04) + 'px'
+      document.getElementById('myGoal').style.left = Math.round(w * 0.94) + 'px'
+      document.getElementById('myGoal').style.top = Math.round(h * 0.43) + 'px'
+
+      // Four wall pairs spread across the whole screen.
+      // The open spaces are wider so there is more room to fly through.
+      let wallX = [0.22, 0.42, 0.62, 0.82]
+      let topHeights = [0.25, 0.42, 0.22, 0.38]
+      let gapStarts = [0.65, 0.78, 0.62, 0.74]
+
+      for (let i = 0; i < 4; i++){
+         let topWall = document.getElementById('myWall0' + (i * 2 + 1))
+         let bottomWall = document.getElementById('myWall0' + (i * 2 + 2))
+
+         topWall.style.left = Math.round(w * wallX[i]) + 'px'
+         topWall.style.top = '0px'
+         topWall.style.height = Math.round(h * topHeights[i]) + 'px'
+
+         bottomWall.style.left = Math.round(w * wallX[i]) + 'px'
+         bottomWall.style.top = Math.round(h * gapStarts[i]) + 'px'
+         bottomWall.style.height = Math.round(h * (1 - gapStarts[i])) + 'px'
+      }
+   }
+
+
    function myGoToStart(){
       let player = document.getElementById('myImg01')
-      player.style.left = '70px'
-      player.style.top = '260px'
+      player.style.left = Math.round(document.getElementById('myGame').clientWidth * 0.04) + 'px'
+      player.style.top = Math.round(myGameHeight * 0.45) + 'px'
       myVelocity = 0
    }
 
@@ -58,8 +90,16 @@
 
    function myRestart(){
       myGameOver = false
+      mySetGame()
       myGoToStart()
       document.getElementById('myMessage').innerHTML = 'Fly to the flag!'
+      myAuto()
+   }
+
+
+   function myStartGame(){
+      mySetGame()
+      myGoToStart()
       myAuto()
    }
 
@@ -71,7 +111,7 @@
 
          let player = document.getElementById('myImg01')
 
-         // Flappy mechanic: gravity pulls down, flap pushes up
+         // Gravity pulls down, flap pushes up
          myVelocity = myVelocity + myGravity
          player.style.top = parseInt(player.style.top) + myVelocity + 'px'
 
@@ -85,7 +125,6 @@
 
    function myCheckHit(){
 
-      // Touch the top or bottom edge: back to start
       let player = document.getElementById('myImg01')
       if (parseInt(player.style.top) < 0 || parseInt(player.style.top) > myGameHeight - myPlayerSize){
          myGoToStart()
@@ -93,7 +132,6 @@
          return
       }
 
-      // Touch any wall: back to start
       const myWalls = ['myWall01','myWall02','myWall03','myWall04','myWall05','myWall06','myWall07','myWall08']
       for (let wall of myWalls){
          if (myHitOther('myImg01', wall)){
@@ -103,7 +141,6 @@
          }
       }
 
-      // Reach the finish flag
       if (myHitOther('myImg01','myGoal')){
          myGameOver = true
          document.getElementById('myMessage').innerHTML = 'YOU WIN! Well done!'
@@ -113,7 +150,12 @@
    }
 
 
-   // SPACE and UP arrow also make the player fly up
+   // Keep the game fitted to the screen when the window changes size
+   window.addEventListener('resize', function(){
+      mySetGame()
+      myGoToStart()
+   })
+
    document.addEventListener('keydown', function(e){
       if (e.code === 'Space' || e.code === 'ArrowUp'){
          e.preventDefault()
@@ -124,23 +166,23 @@
 </script>
 
 
-<div id="myGame" style="position:relative; width:1000px; height:600px; margin:0 auto; border:3px solid black; overflow:hidden; zoom:0.7;">
+<div id="myGame" style="position:relative; width:100vw; height:calc(100vh - 145px); margin:0; border:2px solid black; box-sizing:border-box; overflow:hidden;">
 
-<img id="myImg01" src="images/player.png" style="position:absolute; width:55px; height:55px; left:70px; top:260px; z-index:2;">
+<img id="myImg01" src="images/player.png" style="position:absolute; width:55px; height:55px; left:4%; top:45%; z-index:2;">
 
-<img id="myGoal" src="images/goal.png" style="position:absolute; width:70px; height:70px; left:900px; top:250px;">
+<img id="myGoal" src="images/goal.png" style="position:absolute; width:65px; height:65px; left:94%; top:43%;">
 
-<img id="myWall01" src="images/wall-vertical.png" style="position:absolute; width:45px; height:190px; left:230px; top:0px;">
-<img id="myWall02" src="images/wall-vertical.png" style="position:absolute; width:45px; height:300px; left:230px; top:300px;">
+<img id="myWall01" src="images/wall-vertical.png" style="position:absolute; width:45px; height:150px; left:22%; top:0px;">
+<img id="myWall02" src="images/wall-vertical.png" style="position:absolute; width:45px; height:200px; left:22%; top:65%;">
 
-<img id="myWall03" src="images/wall-vertical.png" style="position:absolute; width:45px; height:300px; left:410px; top:0px;">
-<img id="myWall04" src="images/wall-vertical.png" style="position:absolute; width:45px; height:210px; left:410px; top:390px;">
+<img id="myWall03" src="images/wall-vertical.png" style="position:absolute; width:45px; height:200px; left:42%; top:0px;">
+<img id="myWall04" src="images/wall-vertical.png" style="position:absolute; width:45px; height:100px; left:42%; top:78%;">
 
-<img id="myWall05" src="images/wall-vertical.png" style="position:absolute; width:45px; height:160px; left:590px; top:0px;">
-<img id="myWall06" src="images/wall-vertical.png" style="position:absolute; width:45px; height:280px; left:590px; top:320px;">
+<img id="myWall05" src="images/wall-vertical.png" style="position:absolute; width:45px; height:130px; left:62%; top:0px;">
+<img id="myWall06" src="images/wall-vertical.png" style="position:absolute; width:45px; height:190px; left:62%; top:62%;">
 
-<img id="myWall07" src="images/wall-vertical.png" style="position:absolute; width:45px; height:260px; left:770px; top:0px;">
-<img id="myWall08" src="images/wall-vertical.png" style="position:absolute; width:45px; height:180px; left:770px; top:420px;">
+<img id="myWall07" src="images/wall-vertical.png" style="position:absolute; width:45px; height:190px; left:82%; top:0px;">
+<img id="myWall08" src="images/wall-vertical.png" style="position:absolute; width:45px; height:130px; left:82%; top:74%;">
 
 </div>
 

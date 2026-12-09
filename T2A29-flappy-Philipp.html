@@ -9,6 +9,10 @@
   <input type=button value="Restart" onclick="myRestart()">
 </div>
 
+<div id="myMessage" align=center style="font-size:18px; color:green; font-weight:bold; margin:10px;">
+   Fly to the flag!
+</div>
+
 <script>
 
    // global variables here
@@ -17,6 +21,8 @@
    let myVelocity = 0
    let mySpeed = 3
    let myGameOver = false
+   let myGameHeight = 600
+   let myPlayerSize = 55
 
    // global functions here
    function myHitOther(my1,my2){
@@ -79,20 +85,20 @@
 
    function myCheckHit(){
 
-      // Hit the top or bottom
+      // Touch the top or bottom edge: back to start
       let player = document.getElementById('myImg01')
-      if (parseInt(player.style.top) < 20 || parseInt(player.style.top) > 510){
-         myGameOver = true
-         document.getElementById('myMessage').innerHTML = 'You hit the edge! Press Restart.'
+      if (parseInt(player.style.top) < 0 || parseInt(player.style.top) > myGameHeight - myPlayerSize){
+         myGoToStart()
+         document.getElementById('myMessage').innerHTML = 'You hit the edge! Try again.'
          return
       }
 
-      // Hit any wall
+      // Touch any wall: back to start
       const myWalls = ['myWall01','myWall02','myWall03','myWall04','myWall05','myWall06','myWall07','myWall08']
       for (let wall of myWalls){
          if (myHitOther('myImg01', wall)){
-            myGameOver = true
-            document.getElementById('myMessage').innerHTML = 'You hit a wall! Press Restart.'
+            myGoToStart()
+            document.getElementById('myMessage').innerHTML = 'You hit a wall! Try again.'
             return
          }
       }
@@ -118,18 +124,12 @@
 </script>
 
 
-<div id="myMessage" align=center style="font-size:18px; color:green; font-weight:bold; margin:10px;">
-   Fly to the flag!
-</div>
+<div id="myGame" style="position:relative; width:1000px; height:600px; margin:0 auto; border:3px solid black; overflow:hidden; zoom:0.7;">
 
-
-<!-- player -->
 <img id="myImg01" src="images/player.png" style="position:absolute; width:55px; height:55px; left:70px; top:260px; z-index:2;">
 
-<!-- finish flag -->
 <img id="myGoal" src="images/goal.png" style="position:absolute; width:70px; height:70px; left:900px; top:250px;">
 
-<!-- simple flappy obstacle course: fly through the gaps -->
 <img id="myWall01" src="images/wall-vertical.png" style="position:absolute; width:45px; height:190px; left:230px; top:0px;">
 <img id="myWall02" src="images/wall-vertical.png" style="position:absolute; width:45px; height:300px; left:230px; top:300px;">
 
@@ -137,9 +137,11 @@
 <img id="myWall04" src="images/wall-vertical.png" style="position:absolute; width:45px; height:210px; left:410px; top:390px;">
 
 <img id="myWall05" src="images/wall-vertical.png" style="position:absolute; width:45px; height:160px; left:590px; top:0px;">
-<img id="myWall06" src="images/wall-vertical.png" style="position:absolute; width:45px; height:340px; left:590px; top:320px;">
+<img id="myWall06" src="images/wall-vertical.png" style="position:absolute; width:45px; height:280px; left:590px; top:320px;">
 
 <img id="myWall07" src="images/wall-vertical.png" style="position:absolute; width:45px; height:260px; left:770px; top:0px;">
-<img id="myWall08" src="images/wall-vertical.png" style="position:absolute; width:45px; height:240px; left:770px; top:420px;">
+<img id="myWall08" src="images/wall-vertical.png" style="position:absolute; width:45px; height:180px; left:770px; top:420px;">
+
+</div>
 
 </body>

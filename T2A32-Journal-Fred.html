@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T2A32 - Journal Fred</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#1d2942;--text:#edf2ff;--muted:#a9b6d0;--accent:#70d6ff;--line:#2b3a59}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top left,#1d3152 0,#0b1020 48%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{padding:54px 20px 34px;text-align:center}
+header .tag{display:inline-block;padding:6px 12px;border:1px solid #46658e;border-radius:999px;color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:18px 0 12px}
+header p{max-width:650px;margin:auto;color:var(--muted)}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+a.button{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--accent);color:#07111f}
+a.button.secondary{background:transparent;border:1px solid #46658e;color:var(--text)}
+main{width:min(1050px,92%);margin:0 auto 60px}
+section{margin:28px 0;padding:24px;background:rgba(21,29,50,.92);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0003}
+h2{margin:0 0 14px;font-size:1.45rem}
+.small{color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.entry{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:150px}
+.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.entry strong{font-size:1.05rem}
+.date{font-size:.86rem;color:var(--muted)}
+.special{display:inline-block;font-size:.75rem;font-weight:700;color:#081322;background:#ffd166;border-radius:999px;padding:4px 9px;margin:4px 0}
+.entry p{margin:8px 0 0;white-space:pre-wrap}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.media figure{margin:0;background:var(--panel2);padding:10px;border:1px solid var(--line);border-radius:14px}
+.media img{width:100%;height:160px;object-fit:contain;background:#080c16;border-radius:9px}
+figcaption{color:var(--muted);font-size:.85rem;margin:8px 2px 0}
+.link-list{display:flex;flex-wrap:wrap;gap:10px}
+.link-list a{color:var(--accent);text-decoration:none;border:1px solid #46658e;padding:9px 12px;border-radius:10px}
+.link-list a:hover,a.button.secondary:hover{background:#253653}
+footer{text-align:center;color:var(--muted);padding:10px 20px 36px;font-size:.85rem}
+code{color:#b8e8ff}
+@media(max-width:550px){section{padding:17px}header{padding-top:38px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">T2A32 • Journal</span>
+  <h1>Journal — Fred</h1>
+  <p>A simple journal schedule for the final project. The dates and notes below come from the uploaded spreadsheet.</p>
+  <nav>
+    <a class="button" href="#journal">View journal dates</a>
+    <a class="button secondary" href="https://philipp726281.github.io/gamedev-Philipp-2026/T2A31-Construct2-Philipp/">Open Construct 2 game</a>
+    <a class="button secondary" href="https://github.com/Philipp726281/gamedev-Philipp-2026">GitHub repository</a>
+  </nav>
+</header>
+<main>
+  <section id="journal">
+    <h2>Journal schedule</h2>
+    <p class="small">Edit the text directly in this HTML file on GitHub. Each entry is a separate card, so it is easy to find the date you want to change.</p>
+    <div class="grid">
+      <article class="entry"><div class="entry-top"><strong>#1</strong><span class="date">Dec 14, 2026</span></div><span class="special">Final Project Start</span><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#2</strong><span class="date">Dec 15, 2026</span></div><p>blah blah blah</p></article>
+      <article class="entry"><div class="entry-top"><strong>#3</strong><span class="date">Dec 16, 2026</span></div><p>this works</p></article>
+      <article class="entry"><div class="entry-top"><strong>#4</strong><span class="date">Dec 17, 2026</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#5</strong><span class="date">Dec 18, 2026</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#6</strong><span class="date">Jan 5, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#7</strong><span class="date">Jan 6, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#8</strong><span class="date">Jan 7, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#9</strong><span class="date">Jan 8, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#10</strong><span class="date">Jan 11, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#11</strong><span class="date">Jan 12, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#12</strong><span class="date">Jan 13, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#13</strong><span class="date">Jan 14, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#14</strong><span class="date">Jan 15, 2027</span></div><span class="special">Due Date</span><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#15</strong><span class="date">Jan 18, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#16</strong><span class="date">Jan 19, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#17</strong><span class="date">Jan 20, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#18</strong><span class="date">Jan 21, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#19</strong><span class="date">Jan 22, 2027</span></div><span class="special">Deadline</span><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#20</strong><span class="date">Jan 25, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#21</strong><span class="date">Jan 26, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#22</strong><span class="date">Jan 27, 2027</span></div><p></p></article>
+      <article class="entry"><div class="entry-top"><strong>#23</strong><span class="date">Jan 28, 2027</span></div><p></p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Images</h2>
+    <p class="small">These images are already in the repository's <code>images</code> folder. To use your own picture, upload it there and change the matching <code>src</code> below.</p>
+    <div class="media">
+      <figure><img src="images/background.jpg" alt="Project background"><figcaption>Project background</figcaption></figure>
+      <figure><img src="images/player.png" alt="Player sprite"><figcaption>Player image</figcaption></figure>
+      <figure><img src="images/goal.png" alt="Goal sprite"><figcaption>Goal image</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Useful links</h2>
+    <div class="link-list">
+      <a href="https://github.com/Philipp726281/gamedev-Philipp-2026" target="_blank" rel="noopener">GitHub repository ↗</a>
+      <a href="https://philipp726281.github.io/gamedev-Philipp-2026/T2A31-Construct2-Philipp/" target="_blank" rel="noopener">Construct 2 game ↗</a>
+      <a href="https://github.com/Philipp726281/gamedev-Philipp-2026/edit/main/T2A32-Journal-Fred.html" target="_blank" rel="noopener">Edit this HTML on GitHub ↗</a>
+    </div>
+  </section>
+  <section>
+    <h2>How to edit it</h2>
+    <ol>
+      <li>Open the <a href="https://github.com/Philipp726281/gamedev-Philipp-2026/edit/main/T2A32-Journal-Fred.html">HTML editor on GitHub</a>.</li>
+      <li>Find the date card you want to change and edit the text inside its <code>&lt;p&gt;...&lt;/p&gt;</code>.</li>
+      <li>For a link, add <code>&lt;a href="https://example.com"&gt;My link&lt;/a&gt;</code> inside the card.</li>
+      <li>For a new image, upload the picture to the repository's <code>images</code> folder and add <code>&lt;img src="images/your-image.png" alt="Description"&gt;</code>.</li>
+      <li>Click **Commit changes** to publish your edits.</li>
+    </ol>
+  </section>
+</main>
+<footer>T2A32 Journal • Philipp</footer>
+</body>
+</html>

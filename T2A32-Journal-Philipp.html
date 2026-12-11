@@ -16,13 +16,13 @@ tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#263850}
 td:first-child{width:55px;color:#9eb4cf}
 td:nth-child(2){width:170px;white-space:nowrap}
-section{margin-top:28px;padding:18px;background:#1b2638;border-radius:12px}
-h2{font-size:19px;margin:0 0 12px}
-.images{display:flex;flex-wrap:wrap;gap:12px}
-.images img{width:180px;height:130px;object-fit:contain;background:#0d1420;border-radius:8px}
+.journal-images{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.journal-images img{width:120px;height:90px;object-fit:contain;background:#0d1420;border-radius:8px}
 a{color:#75d5ff}
 .links{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:520px){body{padding:12px}th,td{padding:9px 7px;font-size:13px}td:nth-child(2){width:auto;white-space:normal}h1{font-size:22px}}
+section{margin-top:28px;padding:18px;background:#1b2638;border-radius:12px}
+h2{font-size:19px;margin:0 0 12px}
+@media(max-width:520px){body{padding:12px}th,td{padding:9px 7px;font-size:13px}td:nth-child(2){width:auto;white-space:normal}h1{font-size:22px}.journal-images img{width:85px;height:70px}}
 </style>
 </head>
 <body>
@@ -31,9 +31,9 @@ a{color:#75d5ff}
 <table>
 <thead><tr><th>#</th><th>Date</th><th>Journal / Notes</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Dec 14, 2026</td><td>Final Project Start</td></tr>
-<tr><td>2</td><td>Dec 15, 2026</td><td>blah blah blah</td></tr>
-<tr><td>3</td><td>Dec 16, 2026</td><td>this works</td></tr>
+<tr><td>1</td><td>Dec 14, 2026</td><td><div class="journal-images"><img src="images/background.jpg" alt="Background"><img src="images/player.png" alt="Player"><img src="images/goal.png" alt="Goal"></div></td></tr>
+<tr><td>2</td><td>Dec 15, 2026</td><td></td></tr>
+<tr><td>3</td><td>Dec 16, 2026</td><td></td></tr>
 <tr><td>4</td><td>Dec 17, 2026</td><td></td></tr>
 <tr><td>5</td><td>Dec 18, 2026</td><td></td></tr>
 <tr><td>6</td><td>Jan 5, 2027</td><td></td></tr>
@@ -44,28 +44,18 @@ a{color:#75d5ff}
 <tr><td>11</td><td>Jan 12, 2027</td><td></td></tr>
 <tr><td>12</td><td>Jan 13, 2027</td><td></td></tr>
 <tr><td>13</td><td>Jan 14, 2027</td><td></td></tr>
-<tr><td>14</td><td>Jan 15, 2027</td><td>Due Date</td></tr>
+<tr><td>14</td><td>Jan 15, 2027</td><td></td></tr>
 <tr><td>15</td><td>Jan 18, 2027</td><td></td></tr>
 <tr><td>16</td><td>Jan 19, 2027</td><td></td></tr>
 <tr><td>17</td><td>Jan 20, 2027</td><td></td></tr>
 <tr><td>18</td><td>Jan 21, 2027</td><td></td></tr>
-<tr><td>19</td><td>Jan 22, 2027</td><td>Deadline</td></tr>
+<tr><td>19</td><td>Jan 22, 2027</td><td></td></tr>
 <tr><td>20</td><td>Jan 25, 2027</td><td></td></tr>
 <tr><td>21</td><td>Jan 26, 2027</td><td></td></tr>
 <tr><td>22</td><td>Jan 27, 2027</td><td></td></tr>
 <tr><td>23</td><td>Jan 28, 2027</td><td></td></tr>
 </tbody>
 </table>
-
-<section>
-<h2>Images</h2>
-<div class="images">
-<img src="images/background.jpg" alt="Project background">
-<img src="images/player.png" alt="Player">
-<img src="images/goal.png" alt="Goal">
-</div>
-</section>
-
 <section>
 <h2>Links</h2>
 <div class="links">

@@ -4,35 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T2A32 Journal - Philipp</title>
-</head>
-<body>
-<main>
-<h1>T2A32 – Journal</h1>
-<table>
-<thead><tr><th>#</th><th>Date</th><th>Journal / Notes</th></tr></thead>
-<tbody>
-
-  
-<tr><td>1</td><td>Dec 11, 2026</td><td>Got Construct 2 to work and created the journal<img src="Journal-Images/JD1.png" alt="Construct 2 screenshot" width="150"></td></tr>
-<tr><td>1</td><td>Dec 14, 2026</td><td>Finishing/making the last few assignments better<img src="Journal-Images/JD1.png" alt="Construct 2 screenshot" width="150"></td></tr>
-
-
-
-
-
-</table>
-<section>
-<h2>Links</h2>
-<div class="links">
-<a href="https://philipp726281.github.io/gamedev-Philipp-2026/T2A31-Construct2-Philipp/">Construct 2 Game</a>
-<a href="https://github.com/Philipp726281/gamedev-Philipp-2026">GitHub Repository</a>
-<a href="https://github.com/Philipp726281/gamedev-Philipp-2026/edit/main/T2A32-Journal-Philipp.html">Edit this HTML</a>
-</div>
-</section>
-</main>
-</body>
-</html>
-
 <style>
 * { box-sizing: border-box; }
 
@@ -45,7 +16,7 @@ body {
 }
 
 main {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -64,7 +35,7 @@ th, td {
     padding: 12px 15px;
     text-align: left;
     border-bottom: 1px solid #34445b;
-    vertical-align: top;
+    vertical-align: middle;
 }
 
 th { background: #263850; color: #75d5ff; font-size: 14px; }
@@ -73,13 +44,33 @@ tbody tr:hover { background: #263850; }
 
 td:first-child { width: 55px; color: #9eb4cf; }
 td:nth-child(2) { width: 170px; white-space: nowrap; }
+td.image-cell {
+    width: 230px;
+    text-align: center;
+    padding: 14px;
+}
 
-.entry-image {
+.image-frame {
+    width: 190px;
+    height: 140px;
+    margin: 0 auto;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #526781;
+    border-radius: 10px;
+    background: #131e2e;
+}
+
+.image-frame img {
     display: block;
-    width: min(100%, 320px);
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
-    margin-top: 10px;
-    border-radius: 8px;
+    object-fit: contain;
+    border-radius: 5px;
 }
 
 a { color: #75d5ff; }
@@ -97,11 +88,47 @@ section {
     border-radius: 12px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 650px) {
     body { padding: 12px; }
     th, td { padding: 9px 7px; font-size: 13px; }
     td:nth-child(2) { width: auto; white-space: normal; }
+    td.image-cell { width: 150px; padding: 8px; }
+    .image-frame { width: 130px; height: 110px; }
     h1 { font-size: 22px; }
 }
 </style>
+</head>
+<body>
+<main>
+<h1>T2A32 – Journal</h1>
+<table>
+<thead>
+<tr><th>#</th><th>Date</th><th>Journal / Notes</th><th>Image</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dec 11, 2026</td>
+<td>Got Construct 2 to work and created the journal.</td>
+<td class="image-cell"><div class="image-frame"><img src="Journal-Images/JD1.png" alt="Construct 2 screenshot"></div></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dec 14, 2026</td>
+<td>Finishing/making the last few assignments better.</td>
+<td class="image-cell"><div class="image-frame"><img src="Journal-Images/JD-2.png" alt="Journal day 2 screenshot"></div></td>
+</tr>
+</tbody>
+</table>
 
+<section>
+<h2>Links</h2>
+<div class="links">
+<a href="https://philipp726281.github.io/gamedev-Philipp-2026/T2A31-Construct2-Philipp/">Construct 2 Game</a>
+<a href="https://github.com/Philipp726281/gamedev-Philipp-2026">GitHub Repository</a>
+<a href="https://github.com/Philipp726281/gamedev-Philipp-2026/edit/main/T2A32-Journal-Philipp.html">Edit this HTML</a>
+</div>
+</section>
+</main>
+</body>
+</html>

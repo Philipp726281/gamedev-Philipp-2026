@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X04 - Particle Flow | Philipp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#17130f;font-family:Arial,sans-serif;user-select:none;color:#e8c5a4}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.controls{position:fixed;z-index:5;bottom:25px;left:50%;transform:translateX(-50%);width:min(340px,calc(100% - 40px));padding:17px 20px;border:1px solid #e1b48c30;border-radius:16px;background:#231b15dd;backdrop-filter:blur(15px)}
+.top{display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px;letter-spacing:1px}
+#amount{color:#f5d6b7;font-weight:bold}
+input{width:100%;accent-color:#d99b6c;cursor:pointer}
+.bottom{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#a98c74}
+#formation{position:fixed;z-index:5;top:24px;left:50%;transform:translateX(-50%);padding:10px 17px;border:1px solid #e1b48c35;border-radius:30px;background:#231b15bb;color:#e8c5a4;font-size:11px;letter-spacing:1.5px;opacity:0;transition:opacity .3s;pointer-events:none}
+#formation.visible{opacity:1}
+#hint{position:fixed;bottom:25px;left:22px;z-index:5;color:#c5a78e;opacity:.48;font-size:10px;letter-spacing:1.2px;pointer-events:none}
+@media(max-width:600px){#hint{bottom:115px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:8px}}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="formation">SPIRAL</div>
+<div id="hint">HOLD + SCROLL TO CHANGE · RELEASE TO BURST</div>
+<div class="controls">
+  <div class="top"><span>PARTICLE DENSITY</span><span id="amount">650</span></div>
+  <input id="slider" type="range" min="100" max="1400" step="50" value="650">
+  <div class="bottom"><span>100</span><span>1400 PARTICLES</span></div>
+</div>
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+let w=0,h=0,time=0,particles=[],fragments=[];
+const mouse={x:-1000,y:-1000,px:0,py:0};
+let holding=false,holdStart=0,holdPower=0,shockwave=null,flash=null;
+const colors=["#F7E5D0","#EBC7A5","#DDA477","#C98252","#F5D2AD","#B87549","#F9EFE2","#E4B58E"];
+const formations=["SPIRAL","RING","DOUBLE RING","WAVE","STAR"];
+let formationIndex=0;
+const formationDisplay=document.getElementById("formation");
+
+function showFormation(){
+  formationDisplay.textContent=formations[formationIndex];
+  formationDisplay.classList.add("visible");
+}
+function getFormationPosition(index){
+  const progress=index/Math.max(1,particles.length);
+  const angle=index*2.399+time*.008;
+  const radius=Math.min(w,h)*.31;
+  let x=0,y=0;
+  switch(formationIndex){
+    case 0:{
+      const a=index*.16+time*.025,r=15+progress*radius;
+      x=Math.cos(a)*r;y=Math.sin(a)*r;break;
+    }
+    case 1:x=Math.cos(angle)*radius;y=Math.sin(angle)*radius;break;
+    case 2:{
+      const r=radius*(index%2===0?.65:1);
+      x=Math.cos(angle)*r;y=Math.sin(angle)*r;break;
+    }
+    case 3:{
+      const a=progress*Math.PI*2;
+      x=(progress-.5)*radius*2.5;
+      y=Math.sin(a*3+time*.035)*radius*.65;break;
+    }
+    case 4:{
+      const r=radius*(.55+.45*Math.cos(angle*5));
+      x=Math.cos(angle)*r;y=Math.sin(angle)*r;break;
+    }
+  }
+  return {x:mouse.x+x,y:mouse.y+y};
+}
+
+class Particle{
+  constructor(){
+    this.x=Math.random()*w;this.y=Math.random()*h;
+    this.vx=(Math.random()-.5)*.5;this.vy=(Math.random()-.5)*.5;
+    this.size=Math.random()*2.2+1.2;
+    this.color=colors[Math.floor(Math.random()*colors.length)];
+    this.phase=Math.random()*Math.PI*2;this.alpha=Math.random()*.35+.65;
+    this.lastEdgeHit=0;
+  }
+  update(index){
+    this.phase+=.018;
+    const dx=mouse.x-this.x,dy=mouse.y-this.y,d=Math.max(1,Math.hypot(dx,dy));
+    const influence=Math.max(0,1-d/400);
+    if(holding){
+      const target=getFormationPosition(index),tx=target.x-this.x,ty=target.y-this.y;
+      this.vx+=tx*.012-ty*.0009;
+      this.vy+=ty*.012+tx*.0009;
+    }else{
+      this.vx+=dx*influence*.003;
+      this.vy+=dy*influence*.003;
+      if(d<400){
+        this.vx+=(-dy/d)*influence*.35;
+        this.vy+=(dx/d)*influence*.35;
+      }
+    }
+    this.vx+=Math.sin(this.phase+this.y*.006)*.025;
+    this.vy+=Math.cos(this.phase+this.x*.006)*.025;
+    this.vx*=.965;this.vy*=.965;
+    this.x+=this.vx;this.y+=this.vy;
+    this.checkEdges();
+  }
+  checkEdges(){
+    const now=performance.now(),m=this.size+2;
+    let hit=false;
+    if(this.x<m){this.x=m;this.vx=Math.abs(this.vx)*.85;hit=true}
+    if(this.x>w-m){this.x=w-m;this.vx=-Math.abs(this.vx)*.85;hit=true}
+    if(this.y<m){this.y=m;this.vy=Math.abs(this.vy)*.85;hit=true}
+    if(this.y>h-m){this.y=h-m;this.vy=-Math.abs(this.vy)*.85;hit=true}
+    if(hit&&now-this.lastEdgeHit>450){
+      this.lastEdgeHit=now;
+      edgeExplosion(this.x,this.y,this.color,this.size);
+    }
+  }
+  draw(){
+    const d=Math.hypot(mouse.x-this.x,mouse.y-this.y);
+    const influence=Math.max(0,1-d/400),r=this.size+influence*2;
+    ctx.save();ctx.globalAlpha=this.alpha;ctx.fillStyle=this.color;
+    ctx.shadowColor=this.color;ctx.shadowBlur=18+influence*20;
+    ctx.beginPath();ctx.arc(this.x,this.y,r,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle="#fff5e9";ctx.globalAlpha=this.alpha*.55;
+    ctx.beginPath();ctx.arc(this.x-r*.2,this.y-r*.2,r*.35,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+}
+
+class Fragment{
+  constructor(x,y,vx,vy,color,size){
+    this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.color=color;this.size=size;
+    this.life=1;this.decay=Math.random()*.018+.012;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;this.vx*=.975;this.vy*=.975;this.vy+=.015;
+    this.life-=this.decay;
+  }
+  draw(){
+    if(this.life<=0)return;
+    ctx.save();ctx.globalAlpha=Math.max(0,this.life);ctx.fillStyle=this.color;
+    ctx.shadowColor=this.color;ctx.shadowBlur=12;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size*this.life,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+}
+function addFragments(x,y,count,baseSpeed){
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,s=Math.random()*baseSpeed+.8;
+    fragments.push(new Fragment(x,y,Math.cos(a)*s,Math.sin(a)*s,
+      colors[Math.floor(Math.random()*colors.length)],Math.random()*2+0.8));
+  }
+  if(fragments.length>1800)fragments.splice(0,fragments.length-1800);
+}
+function edgeExplosion(x,y,color,size){
+  for(let i=0;i<9;i++){
+    const a=Math.PI*2*i/9+(Math.random()-.5)*.35,s=Math.random()*4+1.5;
+    fragments.push(new Fragment(x,y,Math.cos(a)*s,Math.sin(a)*s,color,Math.random()*2+0.8));
+  }
+  if(fragments.length>1800)fragments.splice(0,fragments.length-1800);
+  flash={x,y,radius:size*2,alpha:.65};
+}
+function explode(x,y){
+  for(const p of particles){
+    const dx=p.x-x,dy=p.y-y,d=Math.max(1,Math.hypot(dx,dy));
+    if(d<750){
+      const f=(1-d/750)*27;
+      p.vx+=dx/d*f+(Math.random()-.5)*2;
+      p.vy+=dy/d*f+(Math.random()-.5)*2;
+    }
+  }
+  shockwave={x,y,radius:0,alpha:1,speed:25,max:850};
+  flash={x,y,radius:5,alpha:.9};
+}
+function releaseBurst(){
+  for(const p of particles){
+    const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.max(5,Math.hypot(dx,dy));
+    const nx=dx/d,ny=dy/d,falloff=Math.exp(-d/650);
+    const force=(17+holdPower*.18)*falloff;
+    p.vx+=nx*force-ny*force*.65+(Math.random()-.5)*force*.5;
+    p.vy+=ny*force+nx*force*.65+(Math.random()-.5)*force*.5;
+  }
+  shockwave={x:mouse.x,y:mouse.y,radius:0,alpha:1,speed:32,max:1100};
+  flash={x:mouse.x,y:mouse.y,radius:10,alpha:1};
+  addFragments(mouse.x,mouse.y,45,7);
+}
+function drawShockwave(){
+  if(!shockwave)return;
+  const s=shockwave;s.radius+=s.speed;s.alpha*=.965;
+  if(s.alpha<.015||s.radius>s.max){shockwave=null;return}
+  ctx.save();ctx.beginPath();ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+  ctx.strokeStyle="rgba(255,211,170,"+s.alpha+")";
+  ctx.lineWidth=4*s.alpha+.5;ctx.shadowColor="#f5c69e";ctx.shadowBlur=20;
+  ctx.stroke();ctx.restore();
+}
+function drawFlash(){
+  if(!flash)return;
+  flash.radius+=12;flash.alpha*=.84;
+  if(flash.alpha<.02){flash=null;return}
+  const g=ctx.createRadialGradient(flash.x,flash.y,0,flash.x,flash.y,flash.radius);
+  g.addColorStop(0,"rgba(255,231,201,"+flash.alpha+")");
+  g.addColorStop(1,"rgba(230,160,100,0)");
+  ctx.fillStyle=g;ctx.fillRect(flash.x-flash.radius,flash.y-flash.radius,flash.radius*2,flash.radius*2);
+}
+function drawCursor(){
+  if(mouse.x<0)return;
+  const r=holding?150:100;
+  const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,r);
+  g.addColorStop(0,"rgba(237,177,126,.22)");
+  g.addColorStop(.5,"rgba(210,145,98,.07)");
+  g.addColorStop(1,"rgba(210,145,98,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(mouse.x,mouse.y,r,0,Math.PI*2);ctx.fill();
+}
+function drawConnections(){
+  for(const p of particles){
+    const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);
+    if(d<145){
+      ctx.beginPath();ctx.moveTo(mouse.x,mouse.y);ctx.lineTo(p.x,p.y);
+      ctx.strokeStyle="rgba(231,177,133,"+((1-d/145)*.2)+")";
+      ctx.lineWidth=.7;ctx.stroke();
+    }
+  }
+}
+function animate(){
+  time++;
+  ctx.fillStyle="rgba(23,19,15,.16)";ctx.fillRect(0,0,w,h);
+  drawCursor();
+  for(let i=0;i<particles.length;i++){particles[i].update(i);particles[i].draw()}
+  for(let i=fragments.length-1;i>=0;i--){
+    const f=fragments[i];f.update();f.draw();
+    if(f.life<=0)fragments.splice(i,1);
+  }
+  drawConnections();drawShockwave();drawFlash();
+  if(holding)holdPower=Math.min(100,(Date.now()-holdStart)/30);
+  requestAnimationFrame(animate);
+}
+
+canvas.addEventListener("pointermove",e=>{
+  mouse.px=mouse.x;mouse.py=mouse.y;mouse.x=e.clientX;mouse.y=e.clientY;
+});
+canvas.addEventListener("pointerdown",e=>{
+  holding=true;holdStart=Date.now();holdPower=0;
+  mouse.x=e.clientX;mouse.y=e.clientY;showFormation();
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointerup",()=>{
+  if(!holding)return;
+  const duration=Date.now()-holdStart;holding=false;
+  if(duration>180)releaseBurst();else explode(mouse.x,mouse.y);
+  holdPower=0;formationDisplay.classList.remove("visible");
+});
+canvas.addEventListener("pointercancel",()=>{
+  holding=false;holdPower=0;formationDisplay.classList.remove("visible");
+});
+canvas.addEventListener("wheel",e=>{
+  if(!holding)return;
+  e.preventDefault();
+  formationIndex=(formationIndex+(e.deltaY>0?1:formations.length-1))%formations.length;
+  showFormation();flash={x:mouse.x,y:mouse.y,radius:8,alpha:.65};
+},{passive:false});
+
+const slider=document.getElementById("slider");
+const amount=document.getElementById("amount");
+function setCount(n){
+  while(particles.length<n)particles.push(new Particle());
+  while(particles.length>n)particles.pop();
+  amount.textContent=n;
+}
+slider.addEventListener("input",()=>setCount(Number(slider.value)));
+function resize(){
+  w=canvas.width=innerWidth;h=canvas.height=innerHeight;
+  for(const p of particles){p.x=Math.min(p.x,w-5);p.y=Math.min(p.y,h-5)}
+  if(!particles.length)setCount(Number(slider.value));
+}
+window.addEventListener("resize",resize);
+resize();animate();
+</script>
+</body>
+</html>

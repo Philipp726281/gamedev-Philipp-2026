@@ -184,7 +184,7 @@ background="images/background.jpg">
       document.getElementById('myImg01').style.left
 
       document.getElementById('myBullet02').style.top =
-      document.getElementById('myImg01').style.top
+      (parseInt(document.getElementById('myImg01').style.top) + 13) + 'px'
 
       clearInterval(myGun02)
 
@@ -205,7 +205,7 @@ background="images/background.jpg">
       document.getElementById('myImg01').style.left
 
       document.getElementById('myBullet01').style.top =
-      document.getElementById('myImg01').style.top
+      (parseInt(document.getElementById('myImg01').style.top) + 13) + 'px'
 
       clearInterval(myGun01)
 
@@ -281,13 +281,13 @@ style="position:absolute; width:40px; height:40px; left:680px; top:150px;">
 style="position:absolute; width:40px; height:40px; left:650px; top:620px;">
 
 
-<!-- Bullets -->
+<!-- Rocket launcher projectiles -->
 
-<img id="myBullet01" src="images/player.png"
-style="position:absolute; width:10px; height:10px; left:-200px; top:20px;">
+<img id="myBullet01" src="images/rocket-projectile.svg"
+style="position:absolute; width:32px; height:14px; left:-200px; top:20px;">
 
-<img id="myBullet02" src="images/player.png"
-style="position:absolute; width:10px; height:10px; left:-200px; top:20px;">
+<img id="myBullet02" src="images/rocket-projectile.svg"
+style="position:absolute; width:32px; height:14px; left:-200px; top:20px;">
 
 
 <!-- Maze outer walls -->

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -97,6 +96,20 @@ background="myBackground01.jpg">
             document.all.myText01.value = 'You hit a wall!'
             myScore -= 1
             break
+         }
+      }
+
+      // Bullets stop at walls
+
+      for (let wall of myWalls){
+         if (myHitOther('myBullet01', wall)){
+            clearInterval(myGun01)
+            document.getElementById('myBullet01').style.left = '-200px'
+         }
+
+         if (myHitOther('myBullet02', wall)){
+            clearInterval(myGun02)
+            document.getElementById('myBullet02').style.left = '-200px'
          }
       }
 
@@ -262,10 +275,10 @@ style="position:absolute; width:40px; height:40px; left:700px; top:550px;">
 style="position:absolute; width:40px; height:40px; left:680px; top:150px;">
 
 
-<!-- Goal: inside maze -->
+<!-- Goal: outside through the exit -->
 
 <img id="myImg04" src="myImgNew.jpg"
-style="position:absolute; width:40px; height:40px; left:680px; top:530px;">
+style="position:absolute; width:40px; height:40px; left:650px; top:620px;">
 
 
 <!-- Bullets -->
@@ -285,65 +298,66 @@ style="position:absolute; width:700px; height:20px; left:50px; top:100px;">
 <img id="myWall02" src="myImgNew.jpg"
 style="position:absolute; width:20px; height:500px; left:50px; top:100px;">
 
+<!-- Bottom wall left: leaves the exit open -->
+
 <img id="myWall03" src="myImgNew.jpg"
-style="position:absolute; width:700px; height:20px; left:50px; top:600px;">
+style="position:absolute; width:570px; height:20px; left:50px; top:600px;">
 
 <img id="myWall04" src="myImgNew.jpg"
 style="position:absolute; width:20px; height:500px; left:750px; top:100px;">
 
-
-<!-- Inner maze walls -->
+<!-- Bottom wall right: leaves the exit open -->
 
 <img id="myWall05" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:150px; left:180px; top:100px;">
+style="position:absolute; width:40px; height:20px; left:710px; top:600px;">
+
+
+<!-- Inner maze walls, on an 80px corridor grid so the 40px player fits -->
 
 <img id="myWall06" src="myImgNew.jpg"
-style="position:absolute; width:180px; height:20px; left:200px; top:250px;">
+style="position:absolute; width:20px; height:80px; left:150px; top:120px;">
 
 <img id="myWall07" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:150px; left:400px; top:100px;">
+style="position:absolute; width:20px; height:80px; left:150px; top:420px;">
 
 <img id="myWall08" src="myImgNew.jpg"
-style="position:absolute; width:180px; height:20px; left:420px; top:250px;">
+style="position:absolute; width:20px; height:80px; left:250px; top:220px;">
 
 <img id="myWall09" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:150px; left:620px; top:100px;">
+style="position:absolute; width:20px; height:80px; left:250px; top:520px;">
 
 <img id="myWall10" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:200px; left:180px; top:360px;">
+style="position:absolute; width:20px; height:80px; left:350px; top:420px;">
 
 <img id="myWall11" src="myImgNew.jpg"
-style="position:absolute; width:180px; height:20px; left:200px; top:360px;">
+style="position:absolute; width:20px; height:380px; left:450px; top:120px;">
 
 <img id="myWall12" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:180px; left:400px; top:380px;">
+style="position:absolute; width:20px; height:80px; left:550px; top:220px;">
 
 <img id="myWall13" src="myImgNew.jpg"
-style="position:absolute; width:180px; height:20px; left:420px; top:560px;">
+style="position:absolute; width:20px; height:180px; left:550px; top:420px;">
 
 <img id="myWall14" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:160px; left:620px; top:360px;">
-
-
-<!-- Additional maze walls -->
+style="position:absolute; width:80px; height:20px; left:370px; top:200px;">
 
 <img id="myWall15" src="myImgNew.jpg"
-style="position:absolute; width:160px; height:20px; left:200px; top:450px;">
+style="position:absolute; width:80px; height:20px; left:670px; top:200px;">
 
 <img id="myWall16" src="myImgNew.jpg"
-style="position:absolute; width:150px; height:20px; left:450px; top:400px;">
+style="position:absolute; width:280px; height:20px; left:70px; top:300px;">
 
 <img id="myWall17" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:100px; left:300px; top:470px;">
+style="position:absolute; width:180px; height:20px; left:570px; top:300px;">
 
 <img id="myWall18" src="myImgNew.jpg"
-style="position:absolute; width:20px; height:100px; left:520px; top:470px;">
+style="position:absolute; width:280px; height:20px; left:170px; top:400px;">
 
 <img id="myWall19" src="myImgNew.jpg"
-style="position:absolute; width:100px; height:20px; left:80px; top:560px;">
+style="position:absolute; width:80px; height:20px; left:570px; top:400px;">
 
 <img id="myWall20" src="myImgNew.jpg"
-style="position:absolute; width:80px; height:20px; left:650px; top:400px;">
+style="position:absolute; width:80px; height:20px; left:670px; top:500px;">
 
 
 </body>

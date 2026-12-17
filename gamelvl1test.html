@@ -123,6 +123,15 @@ background="images/background.jpg">
          myScore += 1
       }
 
+     // Bullet 1 hits Object
+
+      if (myHitOther('myBullet01','myImg02')){
+         clearInterval(myGun01)
+         document.getElementById('myBullet01').style.left = '-200px'
+         document.all.myText01.value = 'You shot the Wall'
+         document.getElementById('myImg02').style.left = '-200px'
+      }
+     
       // Bullet 2 hits myImg03
 
       if (myHitOther('myBullet02','myImg03')){
@@ -132,7 +141,16 @@ background="images/background.jpg">
          document.getElementById('myImg03').style.left = '-200px'
          myScore += 1
       }
+     
+     // Bullet 2 hits Object
 
+      if (myHitOther('myBullet02','myImg02')){
+         clearInterval(myGun01)
+         document.getElementById('myBullet02').style.left = '-200px'
+         document.all.myText01.value = 'You shot the Wall'
+         document.getElementById('myImg02').style.left = '-200px'
+      }
+  
       // You lose
 
       if (myScore <= 0){
@@ -377,8 +395,6 @@ style="position:absolute; width:80px; height:20px; left:570px; top:400px;">
 <img id="myWall20" src="images/wall-horizontal.png"
 style="position:absolute; width:80px; height:20px; left:670px; top:500px;">
 
-<img id="myWall20" src="images/wall-horizontal.png"
-style="position:absolute; width:80px; height:20px; left:0px; top:0px;">
 
 
 </body>

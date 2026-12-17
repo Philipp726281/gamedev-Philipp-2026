@@ -119,15 +119,17 @@ background="images/background.jpg">
          clearInterval(myGun01)
          document.getElementById('myBullet01').style.left = '-200px'
          document.all.myText01.value = 'You shot myImg03'
+         document.getElementById('myImg03').style.left = '-200px'
          myScore += 1
       }
 
       // Bullet 2 hits myImg03
 
       if (myHitOther('myBullet02','myImg03')){
-         clearInterval(myGun02)
-         document.getElementById('myBullet02').style.left = '-200px'
+         clearInterval(myGun01)
+         document.getElementById('myBullet01').style.left = '-200px'
          document.all.myText01.value = 'You shot myImg03'
+         document.getElementById('myImg03').style.left = '-200px'
          myScore += 1
       }
 
@@ -149,6 +151,18 @@ background="images/background.jpg">
 
    }
 
+
+          let y = 530
+          let direction = 1
+
+          setInterval(function() {
+            y += direction
+
+            if (y > 550) direction = -1
+              if (y < 230) direction = 1
+
+              document.getElementById('myImg03').style.top = y + 'px'
+            }, 7)
 </script>
 
 
@@ -193,7 +207,7 @@ background="images/background.jpg">
          parseInt(document.getElementById('myBullet02').style.left) + 10 + 'px'
 
          myCheckHit()
-      }, 20)
+      }, 40)
    }
 
    // Bullet 1
@@ -214,7 +228,7 @@ background="images/background.jpg">
          parseInt(document.getElementById('myBullet01').style.left) + 10 + 'px'
 
          myCheckHit()
-      }, 20)
+      }, 40)
    }
 
 }">
@@ -250,6 +264,10 @@ document.addEventListener('keydown', function(event){
       parseInt(myPlayer.style.left) + 10 + 'px'
    }
 
+      if (event.key == 'space' || event.key == 'SPACE'){
+      myshooting
+   }
+
    myCheckHit()
 
 })
@@ -272,7 +290,7 @@ style="position:absolute; width:40px; height:40px; left:700px; top:550px;">
 <!-- Enemy: upper right area -->
 
 <img id="myImg03" src="images/enemy.png"
-style="position:absolute; width:40px; height:40px; left:680px; top:150px;">
+style="position:absolute; width:40px; height:40px; left:490px; top:530px;">
 
 
 <!-- Goal: outside through the exit -->
@@ -358,6 +376,9 @@ style="position:absolute; width:80px; height:20px; left:570px; top:400px;">
 
 <img id="myWall20" src="images/wall-horizontal.png"
 style="position:absolute; width:80px; height:20px; left:670px; top:500px;">
+
+<img id="myWall20" src="images/wall-horizontal.png"
+style="position:absolute; width:80px; height:20px; left:0px; top:0px;">
 
 
 </body>

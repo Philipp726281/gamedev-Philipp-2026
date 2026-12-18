@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -32,7 +33,6 @@ background="images/background.jpg">
       'myWall17', 'myWall18', 'myWall19', 'myWall20'
    ]
 
-
    // Collision detection
 
    function myHitOther(my1,my2){
@@ -57,14 +57,12 @@ background="images/background.jpg">
       return false
    }
 
-
    // Reset player
 
    function myGoToStart(){
       document.getElementById('myImg01').style.left = myStartX + 'px'
       document.getElementById('myImg01').style.top = myStartY + 'px'
    }
-
 
    // Check collisions
 
@@ -88,7 +86,10 @@ background="images/background.jpg">
          myScore -= 1
       }
 
-      // Hit walls
+      // Hit Breakwall
+      // The player is stopped by the movement code below.
+
+      // Hit normal walls
 
       for (let wall of myWalls){
          if (myHitOther('myImg01', wall)){
@@ -123,7 +124,7 @@ background="images/background.jpg">
          myScore += 1
       }
 
-     // Bullet 1 hits Object
+      // Bullet 1 hits Object
 
       if (myHitOther('myBullet01','myImg02')){
          clearInterval(myGun01)
@@ -131,26 +132,26 @@ background="images/background.jpg">
          document.all.myText01.value = 'You shot the Wall'
          document.getElementById('myImg02').style.left = '-200px'
       }
-     
+
       // Bullet 2 hits myImg03
 
       if (myHitOther('myBullet02','myImg03')){
-         clearInterval(myGun01)
-         document.getElementById('myBullet01').style.left = '-200px'
+         clearInterval(myGun02)
+         document.getElementById('myBullet02').style.left = '-200px'
          document.all.myText01.value = 'You shot myImg03'
          document.getElementById('myImg03').style.left = '-200px'
          myScore += 1
       }
-     
-     // Bullet 2 hits Object
+
+      // Bullet 2 hits Object
 
       if (myHitOther('myBullet02','myImg02')){
-         clearInterval(myGun01)
+         clearInterval(myGun02)
          document.getElementById('myBullet02').style.left = '-200px'
          document.all.myText01.value = 'You shot the Wall'
          document.getElementById('myImg02').style.left = '-200px'
       }
-  
+
       // You lose
 
       if (myScore <= 0){
@@ -169,18 +170,20 @@ background="images/background.jpg">
 
    }
 
+   // Enemy movement
 
-          let y = 530
-          let direction = 1
+   let y = 530
+   let direction = 1
 
-          setInterval(function() {
-            y += direction
+   setInterval(function() {
+      y += direction
 
-            if (y > 550) direction = -1
-              if (y < 230) direction = 1
+      if (y > 550) direction = -1
+      if (y < 230) direction = 1
 
-              document.getElementById('myImg03').style.top = y + 'px'
-            }, 7)
+      document.getElementById('myImg03').style.top = y + 'px'
+   }, 7)
+
 </script>
 
 
@@ -194,7 +197,6 @@ background="images/background.jpg">
       document.getElementById('myBody').style.backgroundPosition = myGlobalX + 'px 0px'
    }, 100)
 }">
-
 
 <br><br>
 
@@ -262,6 +264,11 @@ document.addEventListener('keydown', function(event){
 
    let myPlayer = document.getElementById('myImg01')
 
+   // Save old position
+
+   let myOldX = parseInt(myPlayer.style.left)
+   let myOldY = parseInt(myPlayer.style.top)
+
    if (event.key == 'w' || event.key == 'W'){
       myPlayer.style.top =
       parseInt(myPlayer.style.top) - 10 + 'px'
@@ -282,7 +289,14 @@ document.addEventListener('keydown', function(event){
       parseInt(myPlayer.style.left) + 10 + 'px'
    }
 
-      if (event.key == 'space' || event.key == 'SPACE'){
+   // Stop at Breakwall
+
+   if (myHitOther('myImg01','myBreak01')){
+      myPlayer.style.left = myOldX + 'px'
+      myPlayer.style.top = myOldY + 'px'
+   }
+
+   if (event.key == 'space' || event.key == 'SPACE'){
       myshooting
    }
 
@@ -293,31 +307,31 @@ document.addEventListener('keydown', function(event){
 </script>
 
 
-<!-- Player: inside maze, top left -->
+<!-- Player -->
 
 <img id="myImg01" src="images/player.png"
 style="position:absolute; width:40px; height:40px; left:80px; top:150px;">
 
 
-<!-- Object: bottom right corner -->
+<!-- Object -->
 
 <img id="myImg02" src="images/enemy.png"
 style="position:absolute; width:40px; height:40px; left:700px; top:550px;">
 
 
-<!-- Enemy: upper right area -->
+<!-- Enemy -->
 
 <img id="myImg03" src="images/enemy.png"
 style="position:absolute; width:40px; height:40px; left:490px; top:530px;">
 
 
-<!-- Goal: outside through the exit -->
+<!-- Goal -->
 
 <img id="myImg04" src="images/goal.png"
 style="position:absolute; width:40px; height:40px; left:650px; top:620px;">
 
 
-<!-- Rocket launcher projectiles -->
+<!-- Bullets -->
 
 <img id="myBullet01" src="images/rocketlauncher.png"
 style="position:absolute; width:32px; height:14px; left:-200px; top:20px;">
@@ -334,21 +348,17 @@ style="position:absolute; width:700px; height:20px; left:50px; top:100px;">
 <img id="myWall02" src="images/wall-vertical.png"
 style="position:absolute; width:20px; height:500px; left:50px; top:100px;">
 
-<!-- Bottom wall left: leaves the exit open -->
-
 <img id="myWall03" src="images/wall-horizontal.png"
 style="position:absolute; width:570px; height:20px; left:50px; top:600px;">
 
 <img id="myWall04" src="images/wall-vertical.png"
 style="position:absolute; width:20px; height:500px; left:750px; top:100px;">
 
-<!-- Bottom wall right: leaves the exit open -->
-
 <img id="myWall05" src="images/wall-vertical.png"
 style="position:absolute; width:40px; height:20px; left:710px; top:600px;">
 
 
-<!-- Inner maze walls, on an 80px corridor grid so the 40px player fits -->
+<!-- Inner maze walls -->
 
 <img id="myWall06" src="images/wall-vertical.png"
 style="position:absolute; width:20px; height:80px; left:150px; top:120px;">
@@ -396,6 +406,10 @@ style="position:absolute; width:80px; height:20px; left:570px; top:400px;">
 style="position:absolute; width:80px; height:20px; left:670px; top:500px;">
 
 
+<!-- Breakwall -->
+
+<img id="myBreak01" src="images/wall-horizontal.png"
+style="position:absolute; width:20px; height:80px; left:200px; top:320px;">
 
 </body>
 </html>
